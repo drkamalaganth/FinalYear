@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Final MBBS Question Bank</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f7f8;--panel:#ffffff;--ink:#111d26;--mute:#52636e;--line:#d5e0e5;
+  --acc:#0a746f;--acc-hover:#085c58;--acc-s:#d8efed;
+  --ans:#137333;--ans-s:#e6f4ea;
+  --hi:#b92525;--hi-s:#fbe4e4;--md:#965800;--md-s:#fdf0d5;--lo:#465866;--lo-s:#e7edf1;
+  --shadow:0 1px 3px rgba(17,29,38,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e151a;--panel:#162028;--ink:#e9f0f4;--mute:#9bb0bc;--line:#273741;
+    --acc:#42c7bf;--acc-hover:#5cd6cf;--acc-s:#13383a;
+    --ans:#4ade80;--ans-s:#113322;
+    --hi:#ff8585;--hi-s:#3d1c20;--md:#f4b955;--md-s:#3b2d11;--lo:#afc0cc;--lo-s:#223039;
+    --shadow:0 1px 3px rgba(0,0,0,.3);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e151a;--panel:#162028;--ink:#e9f0f4;--mute:#9bb0bc;--line:#273741;
+  --acc:#42c7bf;--acc-hover:#5cd6cf;--acc-s:#13383a;
+  --ans:#4ade80;--ans-s:#113322;
+  --hi:#ff8585;--hi-s:#3d1c20;--md:#f4b955;--md-s:#3b2d11;--lo:#afc0cc;--lo-s:#223039;
+  --shadow:0 1px 3px rgba(0,0,0,.3);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:72px}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.6 "Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:99;background:var(--acc);color:#fff;padding:10px 16px;border-radius:8px;font-weight:600;text-decoration:none}
+.skip:focus{left:12px}
+:root:not([data-theme="light"]) .skip{color:#051e1d}
+
+.app{display:grid;grid-template-columns:290px 1fr;min-height:100vh}
+aside{
+  background:var(--panel);border-right:1px solid var(--line);
+  padding:16px 12px 28px;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.side-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin:0 4px 14px}
+.brand{font-weight:700;font-size:18px;line-height:1.25}
+.brand small{display:block;font-weight:400;color:var(--mute);font-size:13px;margin-top:3px}
+.close-drawer{display:none;min-width:44px;min-height:44px;border:1px solid var(--line);background:var(--panel);border-radius:10px;font-size:18px;align-items:center;justify-content:center}
+.backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:19}
+.backdrop.on{display:block}
+
+.nav-btn{
+  width:100%;text-align:left;background:none;border:0;border-radius:10px;
+  padding:10px 12px;min-height:44px;display:block;transition:background .15s;
+}
+.nav-btn:hover{background:var(--lo-s)}
+.nav-btn.on,.nav-btn[aria-current="page"]{background:var(--acc-s);font-weight:600;color:var(--ink)}
+.subj{margin-top:4px}
+.subj .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pct{font-size:12px;font-weight:600;color:var(--acc);background:var(--acc-s);border-radius:99px;padding:2px 8px}
+.bar{height:5px;background:var(--lo-s);border-radius:9px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:9px;transition:width .25s ease}
+.systems{margin:4px 0 8px 10px;border-left:2px solid var(--line);padding-left:6px}
+.systems .nav-btn{font-size:14px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.systems .nav-btn span{color:var(--mute);font-size:12.5px;flex:none}
+
+main{padding:0 clamp(14px,3vw,36px) 56px;min-width:0;max-width:980px;width:100%;margin:0 auto;display:flex;flex-direction:column;min-height:100vh}
+.content-wrap{flex:1}
+.topbar{
+  position:sticky;top:0;z-index:10;background:var(--bg);
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;
+  padding:12px 0;margin-bottom:8px;border-bottom:1px solid var(--line);
+}
+.menu{display:none;align-items:center;gap:6px}
+.search{flex:1 1 260px;display:flex;gap:6px;align-items:center;position:relative}
+.search-wrap{flex:1;position:relative;display:flex;align-items:center;min-width:0}
+.search-wrap input{width:100%;padding-right:38px}
+.clear-q{
+  position:absolute;right:4px;border:0;background:none;color:var(--mute);
+  min-width:36px;min-height:36px;border-radius:8px;font-size:16px;display:grid;place-items:center;
+}
+.clear-q:hover{background:var(--lo-s);color:var(--ink)}
+input[type=text],input[type=number],select,textarea{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:9px 12px;min-height:44px;
+}
+.btn{
+  background:var(--panel);border:1px solid var(--line);border-radius:10px;
+  padding:9px 14px;min-height:44px;font-weight:500;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.btn:hover{border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.pri:hover{background:var(--acc-hover)}
+:root:not([data-theme="light"]) .btn.pri{color:#051e1d}
+.btn.danger{border-color:var(--hi);color:var(--hi)}
+
+h1{font-size:clamp(22px,3vw,28px);line-height:1.25;margin:8px 0 4px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:14.5px}
+
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:14px 0;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  background:none;border:0;border-bottom:3px solid transparent;
+  padding:10px 14px;min-height:44px;font-weight:600;color:var(--mute);white-space:nowrap;
+}
+.tab.on{color:var(--ink);border-color:var(--acc)}
+.tab em{font-style:normal;font-weight:500;font-size:13px;margin-left:6px;color:var(--mute)}
+
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel);max-width:100%;overflow-x:auto}
+.seg button{border:0;background:none;padding:8px 12px;min-height:42px;font-size:14px;white-space:nowrap}
+.seg button.on{background:var(--acc);color:#fff;font-weight:600}
+:root:not([data-theme="light"]) .seg button.on{color:#051e1d}
+.legend{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;margin-bottom:14px}
+
+.q{
+  display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:start;
+  background:var(--panel);border:1px solid var(--line);border-radius:12px;
+  padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+.q.done .qt{color:var(--mute)}
+.q.done.m .qt{text-decoration:line-through;text-decoration-color:var(--line)}
+.chk{
+  width:44px;height:44px;border:0;background:none;padding:0;
+  display:inline-flex;align-items:center;justify-content:center;border-radius:10px;
+}
+.chk:hover{background:var(--lo-s)}
+.chk-dot{
+  width:26px;height:26px;border-radius:50%;border:2px solid var(--mute);
+  display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;
+}
+.chk-lbl{display:none;font-size:13px;font-weight:600;margin-left:8px}
+.chk[data-s="1"] .chk-dot{border-color:var(--md);color:var(--md);background:var(--md-s)}
+.chk[data-s="2"] .chk-dot{border-color:var(--acc);background:var(--acc);color:#fff}
+:root:not([data-theme="light"]) .chk[data-s="2"] .chk-dot{color:#051e1d}
+.qb{min-width:0;padding-top:8px}
+.qt{margin:0;word-wrap:break-word}
+.mcq-ans{
+  color:var(--ans);
+  font-weight:700;
+}
+.crumb{font-size:13px;color:var(--mute);margin-top:4px}
+.fq{
+  align-self:center;font-weight:700;font-size:13px;border-radius:99px;
+  padding:4px 11px;white-space:nowrap;
+}
+.fq small{font-weight:500;margin-left:4px}
+.f-hi{background:var(--hi-s);color:var(--hi)}
+.f-md{background:var(--md-s);color:var(--md)}
+.f-lo{background:var(--lo-s);color:var(--lo)}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin:14px 0 22px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.card h3{margin:2px 0 0;font-size:15.5px;font-weight:600}
+.card .n{font-size:28px;font-weight:700;color:var(--acc);line-height:1.2}
+.sysrow{
+  display:grid;grid-template-columns:minmax(130px,1.3fr) 2fr auto;gap:12px;
+  align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14.5px;
+}
+.sysrow:first-of-type{border-top:0}
+.empty{padding:40px 16px;text-align:center;color:var(--mute);background:var(--panel);border:1px solid var(--line);border-radius:12px}
+
+dialog{
+  border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);
+  width:min(640px,94vw);padding:20px;max-height:90vh;overflow-y:auto;
+}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.fld{display:grid;gap:6px;margin-bottom:12px}
+.fld label{font-size:13.5px;font-weight:500;color:var(--mute)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+textarea{width:100%;min-height:190px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.5}
+.confirm-box{margin-top:14px;padding:12px;border:1px solid var(--hi);background:var(--hi-s);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+
+.toast{
+  position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;
+  transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  padding:10px 18px;border-radius:10px;font-size:14.5px;font-weight:500;
+  z-index:30;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center;
+}
+.toast.on{opacity:1}
+footer{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);text-align:center;color:var(--mute);font-size:13px}
+
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  aside{
+    position:fixed;inset:0 auto 0 0;width:300px;max-width:86vw;z-index:20;
+    transform:translateX(-100%);transition:transform .22s ease;
+    padding-top:calc(16px + env(safe-area-inset-top,0px));box-shadow:4px 0 24px rgba(0,0,0,.3);
+  }
+  aside.open{transform:none}
+  .close-drawer{display:inline-flex}
+  .menu{display:inline-flex}
+  .search{order:3;flex:1 1 100%}
+  .q{
+    grid-template-columns:1fr auto;
+    grid-template-areas:"body body" "chk freq";
+    gap:10px;padding:14px;
+  }
+  .qb{grid-area:body;padding-top:0}
+  .chk{
+    grid-area:chk;width:auto;justify-self:start;padding:0 12px 0 8px;
+    border:1px solid var(--line);background:var(--bg);
+  }
+  .chk-lbl{display:inline}
+  .fq{grid-area:freq;justify-self:end}
+  .sysrow{grid-template-columns:1fr auto}
+  .sysrow .bar{grid-column:1/-1;order:3;margin-top:0}
+  .two{grid-template-columns:1fr}
+  .cards{grid-template-columns:1fr 1fr}
+}
+@media (max-width:420px){
+  .cards{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">Skip to main content</a>
+<div class="backdrop" id="backdrop" aria-hidden="true"></div>
+<div class="app">
+  <aside id="side" aria-label="Subjects and systems"></aside>
+  <main id="main" tabindex="-1"></main>
+</div>
+<dialog id="dlg" aria-modal="true"></dialog>
+<input type="file" id="file" accept="application/json" hidden>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BASE=[
+  {"name":"Medicine","systems":[
+    {"name":"Cardiology","essay":[
+      {"t":"Define Infective Endocarditis. Discuss its etiology, predisposing factors, clinical features, Modified Duke's diagnostic criteria, complications, and management including prophylaxis.","n":7},
+      {"t":"Discuss the etiopathogenesis, Jones diagnostic criteria, clinical features, investigations, complications, and management (including secondary prophylaxis) of Acute Rheumatic Fever and Rheumatic Heart Disease.","n":7},
+      {"t":"Define Heart Failure. Classify heart failure and discuss the pathophysiology, clinical features (Framingham criteria), investigations, and management of Congestive Cardiac Failure (HFrEF and HFpEF).","n":6},
+      {"t":"Discuss the etiology, risk factors, clinical presentation, ECG changes, cardiac biomarkers, complications, and management of Acute ST-Elevation Myocardial Infarction (STEMI).","n":7},
+      {"t":"Define Systemic Hypertension. Classify hypertension and discuss the pathophysiology, target organ damage, investigations, and pharmacological management of Essential and Secondary Hypertension.","n":6},
+      {"t":"Discuss the etiology, hemodynamics, clinical features, investigations, complications, and management of Mitral Stenosis.","n":5},
+      {"t":"Discuss the etiology, clinical features, investigations, and management of Aortic Stenosis and Aortic Regurgitation.","n":4},
+      {"t":"Classify Cardiomyopathies. Discuss the clinical features, investigations, and management of Hypertrophic Obstructive Cardiomyopathy (HOCM) and Dilated Cardiomyopathy.","n":4}
+    ],"short":[
+      {"t":"Atrial Fibrillation - causes, ECG features, CHA2DS2-VASc score, and management","n":6},
+      {"t":"Cardiac Tamponade and Beck's Triad - clinical features and pericardiocentesis","n":5},
+      {"t":"Mitral Valve Prolapse (MVP) - clinical features and auscultatory findings","n":3},
+      {"t":"Hypertensive Emergencies and Urgencies - drugs used and targets","n":5},
+      {"t":"Fallot's Tetralogy in Adults - components and management of cyanotic spells","n":4},
+      {"t":"Acute Pericarditis and Pericardial Effusion - etiology, ECG changes, and investigations","n":4},
+      {"t":"Constrictive Pericarditis vs Restrictive Cardiomyopathy","n":3},
+      {"t":"Cardiogenic Shock - etiology, hemodynamics, and management","n":5},
+      {"t":"Paroxysmal Supraventricular Tachycardia (PSVT) - ECG and acute management","n":4},
+      {"t":"Ventricular Tachycardia and Torsades de Pointes","n":4},
+      {"t":"Complete Heart Block (Third-Degree AV Block) - causes, ECG, and pacing indications","n":4},
+      {"t":"Acute Pulmonary Edema - emergency management","n":6},
+      {"t":"Dyslipidemia and Statin Therapy","n":4},
+      {"t":"Eisenmenger Syndrome","n":3}
+    ],"mcq":[
+      {"t":"Most common cause of Infective Endocarditis in native valves overall","a":"Staphylococcus aureus","n":5},
+      {"t":"Most common organism causing Infective Endocarditis in prosthetic valves within 2 months of surgery","a":"Staphylococcus epidermidis","n":4},
+      {"t":"Osler nodes in Infective Endocarditis are","a":"Painful tender nodules on pulp of fingers","n":4},
+      {"t":"Janeway lesions in Infective Endocarditis are","a":"Painless erythematous macules on palms and soles","n":4},
+      {"t":"Most common valve involved in Rheumatic Heart Disease","a":"Mitral valve","n":5},
+      {"t":"Pathognomonic histological lesion of Acute Rheumatic Fever","a":"Aschoff body","n":5},
+      {"t":"First-line drug for Acute Rheumatic Fever with carditis and heart failure","a":"Prednisolone","n":4},
+      {"t":"Drug of choice for secondary prophylaxis of Rheumatic Fever","a":"Benzathine penicillin G","n":5},
+      {"t":"Drug proven to reduce mortality in HFrEF belonging to ARNI class","a":"Sacubitril-Valsartan","n":4},
+      {"t":"Earliest ECG change in Acute ST-Elevation Myocardial Infarction (STEMI)","a":"Hyperacute tall T waves","n":5},
+      {"t":"Most specific cardiac biomarker for Acute Myocardial Infarction","a":"Cardiac Troponin I and T","n":5},
+      {"t":"Most common cause of death in the first hour of Acute MI","a":"Ventricular fibrillation","n":5},
+      {"t":"First-line antihypertensive drug in a diabetic patient with proteinuria","a":"ACE inhibitors or ARBs","n":5},
+      {"t":"Antihypertensive drug of choice in pregnancy","a":"Labetalol","n":5},
+      {"t":"Loud S1 and mid-diastolic rumbling murmur with opening snap are characteristic of","a":"Mitral stenosis","n":5},
+      {"t":"Austin Flint murmur is heard in","a":"Severe aortic regurgitation","n":4},
+      {"t":"Pulsus parvus et tardus is characteristic of","a":"Aortic stenosis","n":4},
+      {"t":"Drug contraindicated in Hypertrophic Obstructive Cardiomyopathy (HOCM)","a":"Digoxin","n":4},
+      {"t":"Irregularly irregular pulse with absent 'a' waves in JVP is seen in","a":"Atrial fibrillation","n":5},
+      {"t":"Beck's triad in Cardiac Tamponade consists of hypotension, muffled heart sounds, and","a":"Raised JVP","n":5},
+      {"t":"Drug of choice for termination of Paroxysmal Supraventricular Tachycardia (PSVT)","a":"Intravenous Adenosine","n":5},
+      {"t":"Drug of choice for Torsades de Pointes","a":"Intravenous Magnesium sulfate","n":4}
+    ]},
+    {"name":"Respiratory System","essay":[
+      {"t":"Define Bronchial Asthma. Discuss its pathogenesis, triggers, clinical features, assessment of severity, stepwise management, and management of Acute Severe Asthma (Status Asthmaticus).","n":7},
+      {"t":"Define COPD. Discuss the etiology, pathogenesis, clinical features, GOLD staging, complications, and management of Chronic Obstructive Pulmonary Disease and Acute Exacerbation.","n":7},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, diagnosis, and NTEP management of Pulmonary Tuberculosis including Drug-Resistant TB (MDR/XDR-TB) regimens.","n":8},
+      {"t":"Define Pneumonia. Classify pneumonias and discuss the etiology, clinical features, CURB-65 scoring, complications, and management of Community-Acquired Pneumonia (CAP).","n":6},
+      {"t":"Discuss the etiology, pathophysiology, clinical features, diagnostic evaluation (Light's criteria), and management of Pleural Effusion and Empyema Thoracis.","n":6},
+      {"t":"Define Bronchiectasis. Discuss its etiology, pathogenesis, clinical features, HRCT findings, complications, and management.","n":5},
+      {"t":"Define Respiratory Failure. Classify respiratory failure and discuss the etiology, clinical features, ABG interpretation, and management of Type 1 and Type 2 Respiratory Failure.","n":5},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, radiological findings, and management of Bronchogenic Carcinoma.","n":5}
+    ],"short":[
+      {"t":"Tension Pneumothorax - clinical features and emergency management","n":6},
+      {"t":"Acute Respiratory Distress Syndrome (ARDS) - Berlin definition, etiology, and management","n":5},
+      {"t":"Lung Abscess - etiology, clinical features, and management","n":4},
+      {"t":"Pulmonary Thromboembolism - risk factors, Wells score, diagnosis, and treatment","n":6},
+      {"t":"Interstitial Lung Disease (ILD) / Idiopathic Pulmonary Fibrosis","n":4},
+      {"t":"Cor Pulmonale - etiology, clinical features, and management","n":5},
+      {"t":"Obstructive Sleep Apnea Syndrome (OSAS)","n":3},
+      {"t":"Sarcoidosis - clinical manifestations, staging, and management","n":4},
+      {"t":"Tropical Pulmonary Eosinophilia (TPE)","n":4},
+      {"t":"Allergic Bronchopulmonary Aspergillosis (ABPA)","n":4},
+      {"t":"Superior Vena Cava (SVC) Obstruction - causes and clinical features","n":4},
+      {"t":"Pneumoconiosis (Silicosis and Asbestosis)","n":3},
+      {"t":"Hospital-Acquired and Ventilator-Associated Pneumonia (HAP/VAP)","n":3},
+      {"t":"Non-Invasive Ventilation (NIV / BiPAP / CPAP) - indications","n":3}
+    ],"mcq":[
+      {"t":"Drug of choice for acute severe bronchial asthma","a":"Nebulized Salbutamol","n":5},
+      {"t":"Curschmann spirals and Charcot-Leyden crystals in sputum are seen in","a":"Bronchial asthma","n":4},
+      {"t":"Only intervention proven to improve survival in severe COPD with resting hypoxemia","a":"Long-term oxygen therapy (LTOT)","n":5},
+      {"t":"First-line anti-tubercular drug causing red-orange discoloration of urine","a":"Rifampicin","n":5},
+      {"t":"Anti-tubercular drug causing peripheral neuropathy prevented by pyridoxine","a":"Isoniazid","n":5},
+      {"t":"Anti-tubercular drug causing retrobulbar neuritis and red-green color blindness","a":"Ethambutol","n":5},
+      {"t":"Most common organism causing Community-Acquired Pneumonia (CAP)","a":"Streptococcus pneumoniae","n":5},
+      {"t":"Pneumonia associated with hyponatremia and diarrhea","a":"Legionella pneumophila","n":4},
+      {"t":"Light's criteria pleural fluid to serum LDH ratio for exudative effusion","a":"Greater than 0.6","n":4},
+      {"t":"Tram-track appearance on chest radiograph is classic for","a":"Bronchiectasis","n":4},
+      {"t":"Most common histological type of lung cancer overall and in non-smokers","a":"Adenocarcinoma","n":4},
+      {"t":"Lung cancer most commonly associated with SIADH and ectopic ACTH","a":"Small cell lung carcinoma","n":5},
+      {"t":"Hyperresonant percussion note with absent breath sounds and tracheal shift to opposite side","a":"Tension pneumothorax","n":5},
+      {"t":"Gold standard investigation for diagnosis of Pulmonary Thromboembolism","a":"CT Pulmonary Angiography (CTPA)","n":5},
+      {"t":"Westermark sign and Hampton's hump on chest X-ray are seen in","a":"Pulmonary embolism","n":4},
+      {"t":"Bilaterally symmetrical hilar lymphadenopathy with non-caseating granulomas","a":"Sarcoidosis","n":4},
+      {"t":"Drug of choice for Tropical Pulmonary Eosinophilia","a":"Diethylcarbamazine (DEC)","n":4},
+      {"t":"Central bronchiectasis with high serum IgE in an asthmatic suggests","a":"Allergic Bronchopulmonary Aspergillosis (ABPA)","n":4}
+    ]},
+    {"name":"Neurology","essay":[
+      {"t":"Define Cerebrovascular Accident (Stroke). Classify stroke and discuss the etiology, risk factors, vascular territories, clinical features, neuroimaging, thrombolysis protocol, and management of Acute Ischemic Stroke.","n":8},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, CSF findings, complications, and management of Acute Bacterial (Pyogenic) Meningitis.","n":7},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, staging, CSF analysis, complications, and management of Tuberculous Meningitis (TBM).","n":6},
+      {"t":"Define Epilepsy. Classify seizures (ILAE) and discuss the etiology, clinical features, investigations, and stepwise management of Status Epilepticus.","n":7},
+      {"t":"Discuss the etiopathogenesis, clinical features, Brighton diagnostic criteria, differential diagnosis, and management of Guillain-Barre Syndrome (GBS).","n":6},
+      {"t":"Discuss the pathophysiology, cardinal clinical features, differential diagnosis, and pharmacological/surgical management of Parkinson's Disease.","n":5},
+      {"t":"Discuss the etiology, clinical features, localization of lesion, investigations, and management of Transverse Myelitis / Compressive Myelopathy.","n":4},
+      {"t":"Define Coma. Discuss the etiology, neurological examination of a comatose patient, Glasgow Coma Scale, and general management of Coma.","n":5}
+    ],"short":[
+      {"t":"Myasthenia Gravis - clinical features, bedside tests, diagnosis, and Myasthenic Crisis","n":6},
+      {"t":"Bell's Palsy (Infratentorial LMN Facial Palsy) - clinical features and management","n":5},
+      {"t":"Migraine - types, clinical features, acute treatment, and prophylaxis","n":5},
+      {"t":"Subarachnoid Hemorrhage (SAH) - etiology, clinical features, Hunt & Hess grading, and management","n":5},
+      {"t":"Multiple Sclerosis - clinical features, McDonald criteria, and disease-modifying therapy","n":4},
+      {"t":"Peripheral Neuropathy - classification, causes, and diabetic neuropathy management","n":5},
+      {"t":"Raised Intracranial Tension (ICT) - Cushing's triad, features, and management","n":6},
+      {"t":"Motor Neuron Disease (Amyotrophic Lateral Sclerosis)","n":3},
+      {"t":"Herpes Simplex Encephalitis - clinical features, MRI/CSF findings, and management","n":4},
+      {"t":"Wilson's Disease (Hepatolenticular Degeneration) - neurological features and treatment","n":4},
+      {"t":"Brown-Sequard Syndrome (Hemisection of Cord)","n":4},
+      {"t":"Trigeminal Neuralgia - clinical features and management","n":4},
+      {"t":"Brain Death - diagnostic criteria","n":3},
+      {"t":"Cerebellar Signs and Causes of Ataxia","n":4}
+    ],"mcq":[
+      {"t":"Most common artery involved in ischemic stroke","a":"Middle cerebral artery (MCA)","n":5},
+      {"t":"Time window for intravenous thrombolysis with Alteplase in acute ischemic stroke","a":"Within 4.5 hours","n":5},
+      {"t":"Most common cause of acute bacterial meningitis in adults","a":"Streptococcus pneumoniae","n":5},
+      {"t":"CSF findings in Tuberculous Meningitis (TBM)","a":"Lymphocytic pleocytosis, low glucose, high protein with cobweb coagulum","n":5},
+      {"t":"Drug of choice for Status Epilepticus as initial first-line therapy","a":"Intravenous Lorazepam","n":5},
+      {"t":"Drug of choice for Absence seizures","a":"Ethosuximide or Valproate","n":4},
+      {"t":"Albuminocytological dissociation in CSF is characteristic of","a":"Guillain-Barre Syndrome","n":5},
+      {"t":"Treatment of choice for Guillain-Barre Syndrome","a":"Intravenous Immunoglobulin (IVIG) or Plasmapheresis","n":5},
+      {"t":"Pill-rolling tremor, cogwheel rigidity, and bradykinesia are cardinal features of","a":"Parkinson's disease","n":5},
+      {"t":"Most effective drug for symptomatic treatment of Parkinson's disease","a":"Levodopa with Carbidopa","n":4},
+      {"t":"Lowest possible score on Glasgow Coma Scale (GCS)","a":"3","n":5},
+      {"t":"Bedside diagnostic test for Myasthenia Gravis","a":"Ice pack test or Edrophonium (Tensilon) test","n":4},
+      {"t":"Drug of choice for acute abortive treatment of moderate-to-severe Migraine","a":"Sumatriptan","n":4},
+      {"t":"Most common cause of spontaneous Subarachnoid Hemorrhage","a":"Rupture of Berry aneurysm","n":5},
+      {"t":"Drug of choice to prevent vasospasm in Subarachnoid Hemorrhage","a":"Nimodipine","n":4},
+      {"t":"Cushing's triad in raised intracranial tension consists of hypertension, irregular respiration, and","a":"Bradycardia","n":5},
+      {"t":"Temporal lobe hemorrhagic encephalitis caused by","a":"Herpes Simplex Virus-1 (HSV-1)","n":4},
+      {"t":"Kayser-Fleischer ring in cornea is caused by deposition of copper in","a":"Descemet's membrane","n":4},
+      {"t":"Drug of choice for Trigeminal Neuralgia","a":"Carbamazepine","n":4}
+    ]},
+    {"name":"Hematology","essay":[
+      {"t":"Classify Anemias. Discuss the etiology, clinical features, peripheral smear, iron studies, bone marrow findings, and management of Iron Deficiency Anemia.","n":7},
+      {"t":"Discuss the etiology, clinical features, hematological and neurological manifestations, investigations, and management of Megaloblastic Anemia (Vitamin B12 and Folate deficiency).","n":7},
+      {"t":"Classify Leukemias. Discuss the clinical features, hematological findings, cytogenetics, and management of Acute Myeloid Leukemia (AML) and Acute Lymphoblastic Leukemia (ALL).","n":6},
+      {"t":"Discuss the clinical features, phases, cytogenetics (Philadelphia chromosome / BCR-ABL), investigations, and targeted management of Chronic Myeloid Leukemia (CML).","n":6},
+      {"t":"Classify Hemolytic Anemias. Discuss the pathophysiology, clinical features, investigations, and management of Beta-Thalassemia Major and Sickle Cell Anemia.","n":5},
+      {"t":"Define Pancytopenia. Discuss its causes, clinical approach, bone marrow findings, and management of Aplastic Anemia.","n":5}
+    ],"short":[
+      {"t":"Immune Thrombocytopenic Purpura (ITP) - pathogenesis, clinical features, and management","n":6},
+      {"t":"Hemophilia A and B - clinical features, investigations, and factor replacement","n":5},
+      {"t":"Disseminated Intravascular Coagulation (DIC) - etiology, lab findings, and management","n":6},
+      {"t":"Multiple Myeloma - clinical features, CRAB criteria, investigations, and management","n":6},
+      {"t":"Blood Transfusion Reactions - classification, acute hemolytic reaction, and management","n":5},
+      {"t":"Hodgkin's Lymphoma - WHO classification, Ann Arbor staging, and Reed-Sternberg cell","n":4},
+      {"t":"Non-Hodgkin's Lymphoma (NHL) - classification and management","n":3},
+      {"t":"Polycythemia Vera - diagnostic criteria and management","n":3},
+      {"t":"Autoimmune Hemolytic Anemia (AIHA) - warm vs cold antibodies and Coombs test","n":4},
+      {"t":"Tumor Lysis Syndrome (TLS) - prevention and management","n":4},
+      {"t":"Von Willebrand Disease","n":3},
+      {"t":"Deep Vein Thrombosis (DVT) and Anticoagulant Therapy (Warfarin vs DOACs)","n":5}
+    ],"mcq":[
+      {"t":"Most common cause of microcytic hypochromic anemia worldwide","a":"Iron deficiency anemia","n":5},
+      {"t":"Earliest laboratory abnormality in Iron Deficiency Anemia","a":"Decreased serum ferritin","n":5},
+      {"t":"Hypersegmented neutrophils (>5 lobes) on peripheral smear are seen in","a":"Megaloblastic anemia","n":5},
+      {"t":"Schilling test is used to diagnose deficiency of","a":"Vitamin B12","n":4},
+      {"t":"Auer rods on peripheral smear are diagnostic of","a":"Acute Myeloid Leukemia (AML)","n":5},
+      {"t":"Drug of choice for Acute Promyelocytic Leukemia (AML-M3)","a":"All-trans retinoic acid (ATRA)","n":5},
+      {"t":"Philadelphia chromosome in Chronic Myeloid Leukemia results from translocation","a":"t(9;22)","n":5},
+      {"t":"First-line targeted therapy for Chronic Myeloid Leukemia (CML)","a":"Imatinib mesylate","n":5},
+      {"t":"Electrophoresis in Beta-Thalassemia trait shows elevated levels of","a":"HbA2","n":4},
+      {"t":"Sickle cell anemia is caused by substitution of glutamic acid by valine at position 6 of","a":"Beta-globin chain","n":4},
+      {"t":"Treatment of choice for severe Aplastic Anemia in a young patient with matched sibling","a":"Allogeneic Hematopoietic Stem Cell Transplantation","n":4},
+      {"t":"Treatment options in Idiopathic thrombocytopenic purpura include all except","a":"Fresh frozen plasma","n":4},
+      {"t":"Abnormal Prothrombin time (PT) with normal activated partial thromboplastin time suggests","a":"Factor VII deficiency","n":4},
+      {"t":"Isolated prolonged aPTT with normal PT and normal bleeding time suggests","a":"Hemophilia A or B","n":5},
+      {"t":"CRAB criteria in Multiple Myeloma stand for Hypercalcemia, Renal failure, Anemia, and","a":"Bone lesions","n":5},
+      {"t":"Rouleaux formation and M-spike on serum electrophoresis are seen in","a":"Multiple myeloma","n":4},
+      {"t":"Reed-Sternberg cells (owl-eye appearance) are characteristic of","a":"Hodgkin's lymphoma","n":5},
+      {"t":"Most common histological subtype of Hodgkin's lymphoma in India","a":"Mixed cellularity","n":4},
+      {"t":"Drug used to prevent uric acid nephropathy in Tumor Lysis Syndrome","a":"Rasburicase or Allopurinol","n":4}
+    ]},
+    {"name":"Nephrology","essay":[
+      {"t":"Define Acute Kidney Injury (AKI). Classify AKI (Prerenal, Intrinsic, Postrenal; KDIGO criteria) and discuss its etiology, clinical features, complications, and management.","n":7},
+      {"t":"Define Chronic Kidney Disease (CKD). Discuss the etiology, KDIGO staging, clinical manifestations, mineral bone disease, complications, and management of CKD.","n":7},
+      {"t":"Define Nephrotic Syndrome. Discuss its etiology, pathophysiology, clinical features, complications, and management in adults.","n":6},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, urinary findings, complications, and management of Acute Post-Streptococcal Glomerulonephritis (PSGN) and Rapidly Progressive Glomerulonephritis (RPGN).","n":5},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, investigations, and management of Urinary Tract Infection (UTI) and Acute Pyelonephritis.","n":4}
+    ],"short":[
+      {"t":"Indications for Urgent Hemodialysis in Renal Failure (AEIOU)","n":6},
+      {"t":"Hyperkalemia - causes, ECG changes, and stepwise emergency management","n":7},
+      {"t":"Diabetic Nephropathy - stages, screening, and renoprotection","n":5},
+      {"t":"Autosomal Dominant Polycystic Kidney Disease (ADPKD) - clinical features and extrarenal manifestations","n":4},
+      {"t":"Lupus Nephritis - ISN/RPS classification and management","n":4},
+      {"t":"Renal Tubular Acidosis (RTA) - Types 1, 2, and 4","n":3},
+      {"t":"IgA Nephropathy (Berger's Disease)","n":4},
+      {"t":"Hepatorenal Syndrome (HRS) - types and management","n":4},
+      {"t":"Contrast-Induced Nephropathy (CIN) - prevention","n":3},
+      {"t":"Hyponatremia - classification, causes, and correction","n":5},
+      {"t":"Metabolic Acidosis and Anion Gap","n":4}
+    ],"mcq":[
+      {"t":"Muddy brown granular casts in urine microscopy are diagnostic of","a":"Acute Tubular Necrosis (ATN)","n":5},
+      {"t":"Fractional excretion of sodium (FENa) in prerenal AKI","a":"Less than 1%","n":4},
+      {"t":"Most common cause of Chronic Kidney Disease worldwide","a":"Diabetes mellitus","n":5},
+      {"t":"Earliest clinical manifestation of Diabetic Nephropathy","a":"Microalbuminuria (30-300 mg/day)","n":5},
+      {"t":"Most common cause of Nephrotic Syndrome in adults","a":"Membranous nephropathy","n":4},
+      {"t":"RBC casts in urine sediment are diagnostic of","a":"Glomerulonephritis","n":5},
+      {"t":"Earliest ECG change in Hyperkalemia","a":"Tall tented T waves","n":5},
+      {"t":"First-line drug given for cardioprotection in severe Hyperkalemia with ECG changes","a":"Intravenous Calcium gluconate","n":5},
+      {"t":"Treatment options for hyperkalemia include all except","a":"Ringer lactate","n":5},
+      {"t":"Most common extrarenal manifestation of Autosomal Dominant Polycystic Kidney Disease (ADPKD)","a":"Hepatic cysts","n":4},
+      {"t":"Subendothelial wire-loop lesions on renal biopsy are seen in","a":"Lupus nephritis (Class IV)","n":4},
+      {"t":"Distal Renal Tubular Acidosis (Type 1 RTA) is associated with","a":"Nephrocalcinosis and hypokalemia","n":4},
+      {"t":"Synpharyngitic gross hematuria (within 1-2 days of URTI) is classic for","a":"IgA nephropathy (Berger's disease)","n":4},
+      {"t":"Rapidly overcorrecting chronic hyponatremia can cause","a":"Osmotic demyelination syndrome (Central pontine myelinolysis)","n":4}
+    ]},
+    {"name":"Gastroenterology & Hepatology","essay":[
+      {"t":"Define Cirrhosis of Liver. Discuss its etiology, clinical features, Child-Pugh and MELD scores, complications, and management of Portal Hypertension and Ascites.","n":8},
+      {"t":"Discuss the etiology, pathogenesis, precipitating factors, West Haven grading, clinical features, and management of Hepatic Encephalopathy.","n":6},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, investigations, complications, and management of Peptic Ulcer Disease and H. pylori eradication regimens.","n":6},
+      {"t":"Compare and contrast Ulcerative Colitis and Crohn's Disease. Discuss the extraintestinal manifestations, complications, and management of Inflammatory Bowel Disease (IBD).","n":6},
+      {"t":"Discuss the etiology, clinical features, serological markers, complications, and antiviral management of Acute and Chronic Hepatitis B and Hepatitis C.","n":6},
+      {"t":"Discuss the etiology, clinical features, complications, and management of Acute Liver Failure (Fulminant Hepatic Failure).","n":5}
+    ],"short":[
+      {"t":"Spontaneous Bacterial Peritonitis (SBP) - diagnosis, organisms, and treatment","n":5},
+      {"t":"Upper GI Bleed - causes, Rockall/Blatchford score, and management of Esophageal Variceal Bleeding","n":7},
+      {"t":"Acute Pancreatitis - etiology, Atlanta classification, Ranson's criteria, and management","n":5},
+      {"t":"Chronic Pancreatitis - clinical features, investigations, and management","n":4},
+      {"t":"Wilson's Disease - pathogenesis, clinical features, Kayser-Fleischer ring, and chelation therapy","n":5},
+      {"t":"Malabsorption Syndrome and Celiac Sprue","n":4},
+      {"t":"Gastroesophageal Reflux Disease (GERD) and Barrett's Esophagus","n":4},
+      {"t":"Irritable Bowel Syndrome (IBS) - Rome IV criteria and management","n":3},
+      {"t":"Non-Alcoholic Fatty Liver Disease (NAFLD / MASLD)","n":4},
+      {"t":"Alcoholic Liver Disease (ALD) - spectrum and alcoholic hepatitis management","n":5},
+      {"t":"Amoebic Liver Abscess - clinical features, diagnosis, and treatment","n":4},
+      {"t":"Hemochromatosis - clinical features and diagnosis","n":3}
+    ],"mcq":[
+      {"t":"Most common cause of Portal Hypertension worldwide","a":"Cirrhosis of liver","n":5},
+      {"t":"Serum-Ascites Albumin Gradient (SAAG) >= 1.1 g/dL indicates","a":"Portal hypertension","n":5},
+      {"t":"Parameters in Child-Pugh score include Bilirubin, Albumin, INR, Ascites, and","a":"Hepatic encephalopathy","n":4},
+      {"t":"Asterixis (flapping tremor) is a clinical sign of","a":"Hepatic encephalopathy","n":5},
+      {"t":"First-line drug used to reduce ammonia absorption in Hepatic Encephalopathy","a":"Lactulose","n":5},
+      {"t":"Most common site of Peptic Ulcer","a":"First part of duodenum","n":5},
+      {"t":"Gold standard non-invasive test to confirm H. pylori eradication","a":"Urea breath test","n":4},
+      {"t":"Lead-pipe appearance on barium enema is seen in","a":"Ulcerative colitis","n":4},
+      {"t":"String sign of Kantor on barium follow-through is seen in","a":"Crohn's disease","n":4},
+      {"t":"Serological marker indicating active viral replication and high infectivity in Hepatitis B","a":"HBeAg","n":5},
+      {"t":"Most common organism causing Spontaneous Bacterial Peritonitis (SBP)","a":"Escherichia coli","n":5},
+      {"t":"Diagnostic ascitic fluid neutrophil (PMN) count for Spontaneous Bacterial Peritonitis","a":">= 250 cells/mm3","n":5},
+      {"t":"Drug of choice for acute esophageal variceal bleeding to reduce portal pressure","a":"Octreotide or Terlipressin","n":5},
+      {"t":"Cullen's sign and Grey Turner's sign are seen in","a":"Acute hemorrhagic pancreatitis","n":4},
+      {"t":"Anti-tissue transglutaminase (anti-tTG IgA) antibody is used to screen for","a":"Celiac disease","n":4},
+      {"t":"Anchovy sauce pus is characteristic of","a":"Amoebic liver abscess","n":4}
+    ]},
+    {"name":"Endocrinology & Metabolism","essay":[
+      {"t":"Classify Diabetes Mellitus. Discuss the ADA diagnostic criteria, acute and chronic microvascular/macrovascular complications, and management of Type 2 Diabetes Mellitus.","n":8},
+      {"t":"Discuss the precipitating factors, pathogenesis, clinical features, biochemical diagnostic criteria, complications, and stepwise management of Diabetic Ketoacidosis (DKA).","n":7},
+      {"t":"Discuss the etiology, clinical features, investigations, and management of Thyrotoxicosis (Graves' Disease) and Thyroid Storm.","n":7},
+      {"t":"Discuss the etiology, clinical features, investigations, and management of Hypothyroidism and Myxedema Coma.","n":6},
+      {"t":"Discuss the etiology, clinical features, screening and confirmatory diagnostic tests, and management of Cushing's Syndrome.","n":5},
+      {"t":"Discuss the etiology, clinical features, investigations, and management of Adrenal Insufficiency (Addison's Disease) and Acute Adrenal Crisis.","n":5}
+    ],"short":[
+      {"t":"Hyperosmolar Hyperglycemic State (HHS) - DKA vs HHS and management","n":5},
+      {"t":"Pheochromocytoma - Rule of 10s, clinical features, diagnosis, and preoperative preparation","n":5},
+      {"t":"Acromegaly - clinical features, investigations, and management","n":5},
+      {"t":"Hypercalcemia - causes, clinical features, and emergency management","n":4},
+      {"t":"Hypocalcemia and Tetany - causes, Chvostek/Trousseau signs, and management","n":4},
+      {"t":"Metabolic Syndrome - diagnostic criteria and management","n":5},
+      {"t":"Hypoglycemia - Whipple's triad, causes, and emergency management","n":6},
+      {"t":"Diabetes Insipidus (Central vs Nephrogenic) - water deprivation test and treatment","n":4},
+      {"t":"Syndrome of Inappropriate Antidiuretic Hormone Secretion (SIADH)","n":4},
+      {"t":"Primary Hyperaldosteronism (Conn's Syndrome)","n":3},
+      {"t":"Subacute Thyroiditis (De Quervain's) vs Hashimoto's Thyroiditis","n":4},
+      {"t":"Osteoporosis - risk factors, DEXA scan, and pharmacological management","n":4}
+    ],"mcq":[
+      {"t":"HbA1c cutoff value for diagnosis of Diabetes Mellitus according to ADA","a":">= 6.5%","n":5},
+      {"t":"Most common microvascular complication of Diabetes Mellitus","a":"Diabetic retinopathy","n":5},
+      {"t":"Most common cause of death in Type 2 Diabetes Mellitus","a":"Cardiovascular disease (Myocardial infarction)","n":5},
+      {"t":"Most important initial step in management of Diabetic Ketoacidosis (DKA)","a":"Intravenous normal saline resuscitation","n":5},
+      {"t":"Pretibial myxedema and exophthalmos are specific clinical features of","a":"Graves' disease","n":4},
+      {"t":"Antithyroid drug preferred in the first trimester of pregnancy","a":"Propylthiouracil (PTU)","n":5},
+      {"t":"Most common cause of Hypothyroidism in iodine-sufficient areas","a":"Hashimoto's thyroiditis","n":5},
+      {"t":"Best initial screening test for Cushing's syndrome","a":"Overnight 1 mg dexamethasone suppression test or 24-hr urinary free cortisol","n":4},
+      {"t":"Most common cause of Addison's disease in developing countries like India","a":"Tuberculosis","n":4},
+      {"t":"Preoperative alpha-blocker given before beta-blocker in Pheochromocytoma","a":"Phenoxybenzamine","n":5},
+      {"t":"Best initial screening test for Acromegaly","a":"Serum IGF-1 level","n":4},
+      {"t":"Chvostek's sign and Trousseau's sign indicate","a":"Hypocalcemia","n":4},
+      {"t":"Whipple's triad is used to diagnose","a":"Hypoglycemia","n":5},
+      {"t":"Drug of choice for Central Diabetes Insipidus","a":"Desmopressin (DDAVP)","n":4},
+      {"t":"Drug of choice for Primary Hyperaldosteronism (Conn's syndrome)","a":"Spironolactone","n":4}
+    ]},
+    {"name":"Infectious Diseases, Rheumatology & Toxicology","essay":[
+      {"t":"Discuss the etiology, life cycle, pathogenesis, clinical features, complications, diagnosis, and management of Falciparum Malaria and Cerebral Malaria.","n":7},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, complications, laboratory diagnosis, and management of Enteric Fever (Typhoid).","n":6},
+      {"t":"Discuss the clinical classification, pathogenesis, WHO warning signs, investigations, and fluid management of Dengue Hemorrhagic Fever and Dengue Shock Syndrome.","n":7},
+      {"t":"Discuss the etiopathogenesis, clinical features, ACR/EULAR diagnostic criteria, extra-articular manifestations, and DMARD/biologic management of Rheumatoid Arthritis.","n":6},
+      {"t":"Discuss the pathogenesis, clinical features, SLICC/EULAR diagnostic criteria, organ involvement, and management of Systemic Lupus Erythematosus (SLE).","n":6},
+      {"t":"Discuss the modes of transmission, clinical stages, opportunistic infections, laboratory diagnosis, and NACO Antiretroviral Therapy (ART) regimens for HIV/AIDS.","n":6},
+      {"t":"Discuss the mechanism of action, clinical features (muscarinic, nicotinic, CNS), intermediate syndrome, and management of Organophosphorus (OP) Compound Poisoning.","n":6}
+    ],"short":[
+      {"t":"Snake Bite - venomous vs non-venomous, clinical features (neurotoxic vs vasculotoxic), and ASV administration","n":6},
+      {"t":"Leptospirosis - clinical features, Weil's disease, Faine's criteria, and treatment","n":5},
+      {"t":"Scrub Typhus - eschar, clinical features, diagnosis, and management","n":5},
+      {"t":"Anaphylaxis - clinical features and emergency management","n":6},
+      {"t":"Gout - pathogenesis, acute attack management, and interval urate-lowering therapy","n":4},
+      {"t":"Ankylosing Spondylitis - clinical features, HLA-B27, and management","n":4},
+      {"t":"Systemic Sclerosis (Scleroderma) - CREST syndrome and organ involvement","n":4},
+      {"t":"Kala-Azar (Visceral Leishmaniasis) - clinical features, diagnosis, and treatment","n":4},
+      {"t":"Rabies - post-exposure prophylaxis (PEP) and wound management","n":5},
+      {"t":"Tetanus - clinical features, complications, and management","n":4},
+      {"t":"Paracetamol (Acetaminophen) Poisoning - Rumack-Matthew nomogram and N-acetylcysteine","n":5},
+      {"t":"Scorpion Sting - autonomic storm and Prazosin therapy","n":5},
+      {"t":"Yellow Phosphorus (Rat Killer Paste) Poisoning","n":4},
+      {"t":"Sepsis and Septic Shock - Surviving Sepsis Campaign guidelines","n":5}
+    ],"mcq":[
+      {"t":"Drug of choice for severe Cerebral Malaria caused by Plasmodium falciparum","a":"Intravenous Artesunate","n":5},
+      {"t":"Rose spots on trunk and step-ladder fever are seen in","a":"Enteric fever (Typhoid)","n":4},
+      {"t":"Drug of choice for Enteric fever","a":"Ceftriaxone or Azithromycin","n":5},
+      {"t":"Tourniquet test positivity and hemoconcentration are warning features of","a":"Dengue hemorrhagic fever","n":5},
+      {"t":"Earliest joint involved in Rheumatoid Arthritis","a":"Proximal interphalangeal (PIP) and MCP joints","n":4},
+      {"t":"Most specific autoantibody for Rheumatoid Arthritis","a":"Anti-CCP antibody","n":5},
+      {"t":"Most specific autoantibody for Systemic Lupus Erythematosus (SLE)","a":"Anti-dsDNA and Anti-Smith antibodies","n":5},
+      {"t":"Drug recommended for all patients with SLE regardless of severity","a":"Hydroxychloroquine","n":4},
+      {"t":"Most common opportunistic infection in HIV/AIDS patients in India","a":"Tuberculosis","n":5},
+      {"t":"Specific antidote for Organophosphorus poisoning","a":"Atropine and Pralidoxime","n":5},
+      {"t":"Most common neurotoxic snake in India","a":"Common Krait and Indian Cobra","n":4},
+      {"t":"Drug of choice for Leptospirosis and Scrub Typhus","a":"Doxycycline","n":5},
+      {"t":"Eschar is a pathognomonic clinical sign of","a":"Scrub typhus","n":5},
+      {"t":"Drug of choice for Anaphylactic shock","a":"Intramuscular Adrenaline (1:1000)","n":6},
+      {"t":"Negatively birefringent needle-shaped crystals in synovial fluid are diagnostic of","a":"Gout","n":4},
+      {"t":"Bamboo spine on radiograph is characteristic of","a":"Ankylosing spondylitis","n":4},
+      {"t":"Drug of choice for Kala-Azar (Visceral Leishmaniasis) in India","a":"Liposomal Amphotericin B","n":4},
+      {"t":"Specific antidote for Paracetamol (Acetaminophen) overdose","a":"N-acetylcysteine (NAC)","n":5},
+      {"t":"Drug of choice for autonomic storm in Red Scorpion sting","a":"Prazosin","n":5},
+      {"t":"Cause of multiple fractures in infancy and childhood","a":"Osteogenesis imperfecta","n":4}
+    ]}
+  ]},
+  {"name":"Surgery","systems":[
+    {"name":"General Surgery, Trauma & Shock","essay":[
+      {"t":"Define Shock. Classify shock and discuss the pathophysiology, clinical features, hemodynamic monitoring, and management of Hypovolemic and Septic Shock.","n":7},
+      {"t":"Discuss the pathophysiology, clinical features, assessment of depth and percentage (Rule of Nines), fluid resuscitation (Parkland formula), and complications of Thermal Burns.","n":7},
+      {"t":"Discuss the etiology, pathophysiology, clinical features, investigations, and management of Gas Gangrene and Tetanus.","n":5},
+      {"t":"Discuss the primary survey (ABCDE / ATLS protocol), secondary survey, and management of a patient with Polytrauma and Blunt Abdominal Trauma.","n":6},
+      {"t":"Define Ulcer. Classify ulcers and discuss the clinical features, investigations, and management of Diabetic Foot Ulcer and Venous Ulcer.","n":5},
+      {"t":"Classify Skin Cancers. Discuss the etiology, clinical features, staging, and management of Malignant Melanoma and Squamous Cell Carcinoma.","n":5}
+    ],"short":[
+      {"t":"Triage in Mass Casualty - color coding and principles","n":5},
+      {"t":"Surgical Site Infection (SSI) - classification, risk factors, and prevention","n":5},
+      {"t":"Necrotizing Fasciitis (Fournier's/Meleney's) - clinical features and debridement","n":5},
+      {"t":"Keloid vs Hypertrophic Scar - differences and management","n":5},
+      {"t":"Blood Transfusion - indications, blood components, and acute complications","n":6},
+      {"t":"Marjolin's Ulcer - pathogenesis and management","n":5},
+      {"t":"Basal Cell Carcinoma (Rodent Ulcer) - clinical features and treatment","n":6},
+      {"t":"Total Parenteral Nutrition (TPN) - indications, composition, and complications","n":4},
+      {"t":"Wound Healing - phases and factors affecting wound healing","n":4},
+      {"t":"Dermoid Cyst - classification (sequestration, implantation, tubulodermoid)","n":4},
+      {"t":"Sebaceous Cyst (Epidermoid Cyst) and Cock's Peculiar Tumor","n":4},
+      {"t":"Lipoma - types and clinical features","n":3},
+      {"t":"Neurofibromatosis (Von Recklinghausen's Disease)","n":3},
+      {"t":"Day Care Surgery - selection criteria and advantages","n":3}
+    ],"mcq":[
+      {"t":"Most common type of shock in surgical and trauma patients","a":"Hypovolemic shock","n":5},
+      {"t":"Formula used for fluid resuscitation in thermal burns","a":"Parkland formula (4 mL x weight in kg x %TBSA)","n":5},
+      {"t":"Preferred intravenous fluid for initial resuscitation in thermal burns","a":"Ringer's lactate","n":5},
+      {"t":"Most common organism causing Gas Gangrene","a":"Clostridium perfringens","n":5},
+      {"t":"First step in primary survey of a polytrauma patient according to ATLS","a":"Airway maintenance with cervical spine protection","n":5},
+      {"t":"Most common solid organ injured in blunt abdominal trauma","a":"Spleen","n":5},
+      {"t":"Investigation of choice in hemodynamically unstable blunt abdominal trauma","a":"FAST (Focused Assessment with Sonography for Trauma)","n":5},
+      {"t":"Squamous cell carcinoma arising in a chronic venous ulcer or burn scar is called","a":"Marjolin's ulcer","n":5},
+      {"t":"Most common type of skin cancer worldwide","a":"Basal cell carcinoma (Rodent ulcer)","n":5},
+      {"t":"Most important prognostic factor in Malignant Melanoma","a":"Breslow thickness","n":4},
+      {"t":"All statements are true regarding necrotizing fasciitis except","a":"Necrotizing fasciitis has good prognosis","n":5},
+      {"t":"The following are non-absorbable suture materials EXCEPT","a":"Polydioxanone","n":5},
+      {"t":"Rolled-out pearly beaded edges with telangiectasia are characteristic of","a":"Basal cell carcinoma","n":4},
+      {"t":"Most common complication of Total Parenteral Nutrition (TPN)","a":"Catheter-related bloodstream infection","n":4},
+      {"t":"Cafe-au-lait spots and Lisch nodules are seen in","a":"Neurofibromatosis Type 1","n":4}
+    ]},
+    {"name":"Breast & Endocrine Surgery","essay":[
+      {"t":"Discuss the etiology, risk factors, clinical features, TNM staging, Triple Assessment, and multimodality management of Carcinoma Breast.","n":8},
+      {"t":"Classify Thyroid Neoplasms. Discuss the etiology, clinical features, investigations, and management of Papillary and Follicular Carcinoma of Thyroid.","n":7},
+      {"t":"Discuss the clinical features, investigations, preoperative preparation, surgical steps, and complications of Thyroidectomy in Graves' Disease / Multinodular Goiter.","n":7},
+      {"t":"Define Thyrotoxicosis. Classify thyrotoxicosis and discuss the clinical features, investigations, and management of Primary Thyrotoxicosis (Graves' Disease).","n":5}
+    ],"short":[
+      {"t":"Triple Assessment of Breast Lump","n":6},
+      {"t":"Fibroadenoma of Breast - clinical features, types, and management","n":5},
+      {"t":"Phyllodes Tumor (Cystosarcoma Phyllodes)","n":4},
+      {"t":"Hormonal and Targeted Therapy (Trastuzumab) in Carcinoma Breast","n":5},
+      {"t":"Complications of Thyroidectomy and their management","n":7},
+      {"t":"Solitary Thyroid Nodule (STN) - diagnostic evaluation and management","n":6},
+      {"t":"Primary Hyperparathyroidism - clinical features (\"stones, bones, groans\"), diagnosis, and surgery","n":4},
+      {"t":"Thyroglossal Cyst and Fistula - embryology, clinical features, and Sistrunk operation","n":6},
+      {"t":"Hashimoto's Thyroiditis and Riedel's Thyroiditis","n":4},
+      {"t":"Medullary Carcinoma of Thyroid and MEN-2 Syndrome","n":4},
+      {"t":"Acute Mastitis and Breast Abscess - clinical features and management","n":5},
+      {"t":"Gynecomastia - causes and management","n":3},
+      {"t":"Adrenal Incidentaloma and Cushing's Syndrome (Surgical aspects)","n":3}
+    ],"mcq":[
+      {"t":"Most common site of Carcinoma Breast","a":"Upper outer quadrant","n":5},
+      {"t":"Most common histological type of Carcinoma Breast","a":"Invasive ductal carcinoma (NOS)","n":5},
+      {"t":"Triple assessment of a breast lump includes clinical examination, imaging, and","a":"Core needle biopsy or FNAC","n":5},
+      {"t":"Most common benign tumor of the breast in young women","a":"Fibroadenoma","n":5},
+      {"t":"Leaf-like architecture with stromal hypercellularity in a rapidly growing breast mass","a":"Phyllodes tumor","n":4},
+      {"t":"Targeted monoclonal antibody used in HER2/neu positive breast cancer","a":"Trastuzumab","n":5},
+      {"t":"Most common thyroid malignancy overall and after radiation exposure","a":"Papillary carcinoma of thyroid","n":5},
+      {"t":"Orphan Annie eye nuclei and Psammoma bodies are diagnostic of","a":"Papillary carcinoma of thyroid","n":5},
+      {"t":"Thyroid malignancy that cannot be diagnosed by FNAC alone","a":"Follicular carcinoma of thyroid","n":5},
+      {"t":"Most dangerous early postoperative complication causing airway obstruction after thyroidectomy","a":"Tension hematoma","n":5},
+      {"t":"Nerve injured during ligation of superior thyroid artery close to the gland","a":"External branch of superior laryngeal nerve","n":4},
+      {"t":"Investigation of choice for initial evaluation of Solitary Thyroid Nodule","a":"Ultrasound neck with FNAC","n":5},
+      {"t":"Sistrunk operation involves removal of thyroglossal cyst along with","a":"Body of hyoid bone","n":5},
+      {"t":"Tumor marker elevated in Medullary Carcinoma of Thyroid","a":"Serum Calcitonin","n":4}
+    ]},
+    {"name":"Gastrointestinal Surgery","essay":[
+      {"t":"Discuss the etiology, risk factors, pathology, clinical features, investigations, staging, and management of Carcinoma Stomach.","n":7},
+      {"t":"Discuss the etiology, clinical features (comparing Right vs Left sided), investigations, staging, and management of Carcinoma Colon and Carcinoma Rectum.","n":7},
+      {"t":"Classify Intestinal Obstruction. Discuss the pathophysiology, clinical features, radiological findings, and management of Acute Small Bowel Obstruction.","n":7},
+      {"t":"Discuss the etiology, pathophysiology, clinical features, differential diagnosis, Alvarado score, complications, and management of Acute Appendicitis and Appendicular Mass/Abscess.","n":7},
+      {"t":"Classify Inguinal Hernia. Discuss the surgical anatomy of the inguinal canal, clinical features, complications, and surgical repair techniques (Lichtenstein, laparoscopic) of Inguinal Hernia.","n":8},
+      {"t":"Discuss the etiology, clinical features, investigations, staging, and management of Carcinoma Esophagus.","n":6},
+      {"t":"Discuss the etiology, pathophysiology, clinical features, complications, and surgical management of Peptic Ulcer Disease (Perforation and Gastric Outlet Obstruction).","n":6}
+    ],"short":[
+      {"t":"Meckel's Diverticulum - embryology, Rule of 2s, and complications","n":6},
+      {"t":"Achalasia Cardia - pathophysiology, clinical features, barium swallow, and Heller's myotomy","n":5},
+      {"t":"GIST (Gastrointestinal Stromal Tumor) - pathology and Imatinib therapy","n":4},
+      {"t":"Perforated Peptic Ulcer - clinical features, X-ray findings, and Graham's omental patch","n":6},
+      {"t":"Intussusception - etiology, clinical features, barium enema, and management","n":5},
+      {"t":"Sigmoid Volvulus - clinical features, X-ray signs, and management","n":5},
+      {"t":"Fistula-in-Ano - Parks classification, Goodsall's rule, and management","n":6},
+      {"t":"Hemorrhoids - classification, clinical features, and surgical management","n":6},
+      {"t":"Fissure-in-Ano - pathogenesis, triad, and management","n":5},
+      {"t":"Femoral Hernia - anatomy of femoral canal, clinical features, and repair","n":5},
+      {"t":"Incisional Hernia - risk factors, prevention, and mesh repair","n":5},
+      {"t":"Umbilical and Paraumbilical Hernia (Mayo's repair)","n":4},
+      {"t":"Hypertrophic Pyloric Stenosis (IHPS) - clinical features and Ramstedt's pyloromyotomy","n":5},
+      {"t":"Hirschsprung's Disease - pathogenesis, diagnosis, and surgical principles","n":4},
+      {"t":"Ischiorectal and Perianal Abscess","n":4},
+      {"t":"Mesenteric Cyst and Pseudomyxoma Peritonei","n":3}
+    ],"mcq":[
+      {"t":"Most common site of Carcinoma Stomach","a":"Antrum and pylorus","n":5},
+      {"t":"Virchow's node enlargement in left supraclavicular fossa is known as","a":"Troisier's sign","n":4},
+      {"t":"Most common site of Colorectal Carcinoma","a":"Rectum followed by sigmoid colon","n":5},
+      {"t":"Apple-core deformity on barium enema is characteristic of","a":"Carcinoma colon","n":5},
+      {"t":"Most common cause of small bowel obstruction in adults","a":"Postoperative adhesions","n":5},
+      {"t":"Most common cause of large bowel obstruction in adults","a":"Colorectal malignancy","n":5},
+      {"t":"Most common position of appendix","a":"Retrocecal","n":5},
+      {"t":"McBurney's point lies at the junction of lateral one-third and medial two-thirds of","a":"Spinoumbilical line","n":5},
+      {"t":"Most common type of hernia in both males and females","a":"Indirect inguinal hernia","n":5},
+      {"t":"Hernia that passes medial to inferior epigastric vessels through Hesselbach's triangle","a":"Direct inguinal hernia","n":5},
+      {"t":"Most common site of Carcinoma Esophagus in India","a":"Middle one-third","n":4},
+      {"t":"Meckel's diverticulum is a remnant of","a":"Vitellointestinal (omphalomesenteric) duct","n":5},
+      {"t":"Bird-beak appearance on barium swallow is diagnostic of","a":"Achalasia cardia","n":5},
+      {"t":"Drug of choice for unresectable or metastatic GIST (Gastrointestinal Stromal Tumor)","a":"Imatinib","n":4},
+      {"t":"Best investigation to detect pneumoperitoneum in perforated peptic ulcer","a":"Erect chest X-ray showing air under diaphragm","n":5},
+      {"t":"USG shows concentric target sign in","a":"Intussusception","n":5},
+      {"t":"Coffee-bean sign on plain abdominal X-ray is seen in","a":"Sigmoid volvulus","n":5},
+      {"t":"Goodsall's rule is used to predict the tract of","a":"Fistula-in-ano","n":5},
+      {"t":"Classical anatomical positions of internal hemorrhoids","a":"3, 7, and 11 o'clock","n":5},
+      {"t":"Hernia most prone to strangulation","a":"Femoral hernia","n":5},
+      {"t":"All of the following statements are true regarding umbilical hernia except","a":"Umbilical hernia needs immediate repair in newborn","n":4},
+      {"t":"Infantile hypertrophic pyloric stenosis is treated by","a":"Ramstedt's pyloromyotomy","n":5}
+    ]},
+    {"name":"Hepatobiliary, Pancreas & Spleen","essay":[
+      {"t":"Discuss the etiology, pathogenesis, types of gallstones, clinical features, investigations, complications, and management of Cholelithiasis and Acute Cholecystitis.","n":7},
+      {"t":"Define Obstructive Jaundice (Surgical Jaundice). Discuss its causes, clinical features, investigations, preoperative preparation, and management of Choledocholithiasis.","n":7},
+      {"t":"Discuss the etiology, clinical features, investigations, staging, and management (Whipple's procedure) of Carcinoma Head of Pancreas.","n":6},
+      {"t":"Discuss the etiology, clinical features, investigations, complications, and management of Chronic Pancreatitis and Pancreatic Pseudocyst.","n":5},
+      {"t":"Discuss the etiology, pathophysiology, classification, clinical features, and surgical management of Portal Hypertension.","n":5}
+    ],"short":[
+      {"t":"Calot's Triangle and Critical View of Safety in Laparoscopic Cholecystectomy","n":6},
+      {"t":"Amoebic Liver Abscess vs Pyogenic Liver Abscess - diagnosis and management","n":6},
+      {"t":"Hydatid Cyst of Liver - life cycle, clinical features, Gharbi classification, and PAIR/surgery","n":6},
+      {"t":"Mirizzi's Syndrome - types and management","n":4},
+      {"t":"Splenectomy - indications, preoperative vaccination, and OPSI","n":6},
+      {"t":"Courvoisier's Law and its exceptions","n":5},
+      {"t":"Cholangiocarcinoma and Klatskin Tumor","n":3},
+      {"t":"Choledochal Cyst - Todani classification and management","n":4},
+      {"t":"Splenic Trauma - grading and non-operative management","n":4},
+      {"t":"Acute Necrotizing Pancreatitis - surgical indications and necrosectomy","n":4}
+    ],"mcq":[
+      {"t":"Most common type of gallstones in India","a":"Mixed stones","n":5},
+      {"t":"Murphy's sign is elicited in","a":"Acute cholecystitis","n":5},
+      {"t":"Investigation of choice for diagnosing Cholelithiasis and Acute Cholecystitis","a":"Ultrasonography of abdomen","n":5},
+      {"t":"Charcot's triad in acute cholangitis consists of fever with chills, jaundice, and","a":"Right upper quadrant pain","n":5},
+      {"t":"Boundaries of Calot's triangle include cystic duct, common hepatic duct, and","a":"Inferior surface of liver","n":5},
+      {"t":"Structure passing through Calot's triangle","a":"Cystic artery","n":5},
+      {"t":"Gold standard investigation for Choledocholithiasis","a":"MRCP (Magnetic Resonance Cholangiopancreatography)","n":5},
+      {"t":"Most common site of Carcinoma Pancreas","a":"Head of pancreas","n":5},
+      {"t":"Double duct sign on MRCP/ERCP is characteristic of","a":"Periampullary or pancreatic head carcinoma","n":4},
+      {"t":"Most common complication of Acute and Chronic Pancreatitis","a":"Pancreatic pseudocyst","n":5},
+      {"t":"Water-lily sign on imaging is characteristic of","a":"Hydatid cyst of liver","n":5},
+      {"t":"Most common organism causing Overwhelming Post-Splenectomy Infection (OPSI)","a":"Streptococcus pneumoniae","n":5},
+      {"t":"Courvoisier's law states that a palpable non-tender gallbladder with jaundice is unlikely due to","a":"Gallstones","n":5}
+    ]},
+    {"name":"Urology & Genitourinary Surgery","essay":[
+      {"t":"Discuss the etiology, pathogenesis, types of stones, clinical features, investigations, and minimally invasive/surgical management of Renal Calculi (Nephrolithiasis).","n":7},
+      {"t":"Discuss the etiology, pathology, clinical features, TNM staging, investigations, and management of Renal Cell Carcinoma (Hypernephroma).","n":6},
+      {"t":"Discuss the etiology, pathophysiology, clinical features, IPSS score, investigations, and medical/surgical management (TURP) of Benign Prostatic Hyperplasia (BPH).","n":7},
+      {"t":"Discuss the etiology, pathology, clinical features, PSA screening, staging, and management of Carcinoma Prostate.","n":6},
+      {"t":"Discuss the etiology, pathology, clinical features, classification (NMIBC vs MIBC), and management of Carcinoma Urinary Bladder.","n":5},
+      {"t":"Discuss the etiology, pathology, staging, tumor markers, and management of Testicular Tumors (Seminoma vs NSGCT).","n":5}
+    ],"short":[
+      {"t":"Fournier's Gangrene - etiology, clinical features, and management","n":6},
+      {"t":"Torsion of Testis - clinical features, differential diagnosis, and emergency management","n":6},
+      {"t":"Hydrocele - classification, clinical features, and surgical procedures (Lord's/Jaboulay's)","n":5},
+      {"t":"Varicocele - anatomy, clinical features, grading, and indications for surgery","n":5},
+      {"t":"Stricture Urethra - causes, investigations (RGU/MCU), and urethroplasty","n":5},
+      {"t":"Phimosis and Paraphimosis - clinical features and management","n":5},
+      {"t":"Carcinoma Penis - risk factors, Jackson staging, and management","n":5},
+      {"t":"Undescended Testis (Cryptorchidism) - complications and orchidopexy","n":5},
+      {"t":"Hypospadias - types and principles of repair","n":4},
+      {"t":"Posterior Urethral Valves (PUV)","n":4},
+      {"t":"Renal Trauma and Urethral Injury","n":5},
+      {"t":"Wilms' Tumor (Nephroblastoma) - surgical staging and management","n":4},
+      {"t":"TURP Syndrome - pathophysiology and management","n":4}
+    ],"mcq":[
+      {"t":"Most common type of renal stone","a":"Calcium oxalate","n":5},
+      {"t":"Staghorn renal calculi are typically composed of","a":"Struvite (Magnesium ammonium phosphate)","n":5},
+      {"t":"Gold standard investigation for acute ureteric colic","a":"Non-contrast CT KUB (NCCT)","n":5},
+      {"t":"Most common histological type of Renal Cell Carcinoma","a":"Clear cell carcinoma","n":4},
+      {"t":"Classic triad of Renal Cell Carcinoma includes hematuria, flank pain, and","a":"Palpable abdominal mass","n":5},
+      {"t":"Most common zone of prostate affected by Benign Prostatic Hyperplasia (BPH)","a":"Transition zone","n":5},
+      {"t":"Gold standard surgical treatment for Benign Prostatic Hyperplasia","a":"TURP (Transurethral Resection of Prostate)","n":5},
+      {"t":"Most common zone of prostate affected by Carcinoma Prostate","a":"Peripheral zone","n":5},
+      {"t":"Most common presenting symptom of Carcinoma Urinary Bladder","a":"Painless gross hematuria","n":5},
+      {"t":"Most common testicular tumor overall and most radiosensitive","a":"Seminoma","n":5},
+      {"t":"Prehn's sign is negative (pain not relieved on elevation) in","a":"Torsion of testis","n":5},
+      {"t":"Most common side for Varicocele","a":"Left side","n":5},
+      {"t":"Preoperative investigation of choice for anterior urethral stricture","a":"Retrograde urethrogram (RGU)","n":4},
+      {"t":"The ideal time for orchidopexy in a child with palpable undescended testis","a":"Between 6 and 18 months","n":5},
+      {"t":"Irrigation fluid used in monopolar TURP that can cause TURP syndrome","a":"Glycine (1.5%)","n":4}
+    ]},
+    {"name":"Cardiothoracic, Vascular, Head-Neck & Neurosurgery","essay":[
+      {"t":"Discuss the anatomy of venous drainage of lower limb, etiology, pathophysiology, clinical features, CEAP classification, investigations, and management of Varicose Veins.","n":7},
+      {"t":"Discuss the etiology, pathology, clinical features, Fontaine/Rutherford classification, investigations, and management of Peripheral Arterial Occlusive Disease (Buerger's Disease and Atherosclerosis).","n":6},
+      {"t":"Discuss the mechanism, types (Extradural, Subdural, Subarachnoid), Glasgow Coma Scale, investigations, and management of Head Injury.","n":7},
+      {"t":"Classify Salivary Gland Tumors. Discuss the clinical features, investigations, and management (Parotidectomy and complications) of Pleomorphic Adenoma of Parotid Gland.","n":6},
+      {"t":"Discuss the etiology, pathology, clinical features, TNM staging, and management of Carcinoma Oral Cavity (Tongue / Buccal Mucosa).","n":6}
+    ],"short":[
+      {"t":"Extradural Hemorrhage (EDH) vs Subdural Hemorrhage (SDH) - clinical and CT features","n":6},
+      {"t":"Deep Vein Thrombosis (DVT) - Virchow's triad, clinical features, prophylaxis, and management","n":6},
+      {"t":"Diabetic Foot - pathogenesis, Wagner's grading, and management","n":6},
+      {"t":"Thoracic Outlet Syndrome - anatomy, clinical tests, and management","n":4},
+      {"t":"Raynaud's Phenomenon and Raynaud's Disease","n":4},
+      {"t":"Flail Chest and Stove-in Chest - pathophysiology and management","n":5},
+      {"t":"Submandibular Salivary Calculi - clinical features and management","n":5},
+      {"t":"Branchial Cyst and Branchial Fistula","n":4},
+      {"t":"Cystic Hygroma (Lymphangioma)","n":4},
+      {"t":"Carotid Body Tumor (Potato Tumor)","n":3},
+      {"t":"Leukoplakia and Erythroplakia - premalignant oral lesions","n":4},
+      {"t":"Cleft Lip and Cleft Palate - classification and timing of repair","n":4},
+      {"t":"Spinal Dysraphism (Spina Bifida and Meningomyelocele)","n":4},
+      {"t":"Hydrocephalus - types, clinical features, and VP shunt","n":4},
+      {"t":"Lumbar Disc Prolapse (Sciatica) - clinical features and management","n":4}
+    ],"mcq":[
+      {"t":"Most common site of varicose veins in lower limb","a":"Great saphenous vein","n":5},
+      {"t":"Trendelenburg test is performed to assess","a":"Saphenofemoral junction and perforator incompetence","n":4},
+      {"t":"Thromboangiitis obliterans (Buerger's disease) is strongly associated with","a":"Cigarette/bidi smoking","n":5},
+      {"t":"Biconvex (lens-shaped) hyperdensity on non-contrast CT head is diagnostic of","a":"Extradural hemorrhage (EDH)","n":5},
+      {"t":"Most common artery torn in Extradural Hemorrhage","a":"Middle meningeal artery","n":5},
+      {"t":"Crescent-shaped (concavo-convex) hyperdensity on CT head is diagnostic of","a":"Subdural hemorrhage (SDH)","n":5},
+      {"t":"Most common benign tumor of salivary glands","a":"Pleomorphic adenoma of parotid gland","n":5},
+      {"t":"Most common site of Carcinoma Oral Cavity in India","a":"Buccal mucosa and gingivobuccal sulcus","n":5},
+      {"t":"Gold standard investigation for Deep Vein Thrombosis (DVT)","a":"Venous duplex ultrasonography","n":5},
+      {"t":"Most common salivary gland to develop calculi","a":"Submandibular gland","n":5},
+      {"t":"Branchial cyst most commonly arises from remnant of","a":"Second branchial cleft","n":4},
+      {"t":"Potato tumor located at carotid bifurcation is","a":"Carotid body tumor","n":4},
+      {"t":"Timing of surgical repair of Cleft Lip according to Millard's Rule of 10s","a":"10 weeks of age","n":4},
+      {"t":"Most common site of Lumbar Disc Prolapse","a":"L4-L5 and L5-S1","n":4}
+    ]}
+  ]},
+  {"name":"OBGY","systems":[
+    {"name":"Obstetrics - Normal Pregnancy & Antenatal Care","essay":[
+      {"t":"Describe the physiological changes in maternal cardiovascular, hematological, respiratory, and renal systems during normal pregnancy.","n":6},
+      {"t":"Define Normal Labor. Describe the mechanism of normal labor in Left Occipito-Anterior (LOA) position and Active Management of Third Stage of Labor (AMTSL).","n":7},
+      {"t":"Define Puerperium. Discuss the physiological changes during normal puerperium and etiology, clinical features, and management of Puerperal Sepsis.","n":6},
+      {"t":"Discuss the objectives, schedule, clinical examination, and routine/special investigations in Antenatal Care.","n":5}
+    ],"short":[
+      {"t":"Partograph - components, alert/action lines, and clinical significance","n":7},
+      {"t":"Bishop's Score and Methods of Induction of Labor","n":6},
+      {"t":"Episiotomy - types, indications, timing, and complications","n":5},
+      {"t":"Active Management of Third Stage of Labor (AMTSL)","n":7},
+      {"t":"Rh Isoimmunization in Pregnancy - pathophysiology, prevention (Anti-D), and fetal monitoring","n":6},
+      {"t":"Oligohydramnios and Polyhydramnios - causes, diagnosis, and complications","n":5},
+      {"t":"Signs and Diagnosis of Pregnancy (1st, 2nd, 3rd trimester)","n":4},
+      {"t":"Fetal Circulation and Changes at Birth","n":4},
+      {"t":"Placenta - development, functions, and abnormalities (Succenturiate, Circumvallate)","n":4},
+      {"t":"Lochia - types, duration, and clinical significance","n":4},
+      {"t":"Lactation - physiology and suppression","n":4},
+      {"t":"Non-Stress Test (NST) and Biophysical Profile (BPP)","n":5}
+    ],"mcq":[
+      {"t":"Blood volume increases during normal pregnancy by approximately","a":"40 to 45%","n":5},
+      {"t":"Most common fetal presentation and position at term","a":"Vertex, Left Occipito-Anterior (LOA)","n":5},
+      {"t":"Earliest cardinal movement of normal labor","a":"Engagement","n":5},
+      {"t":"Active Management of Third Stage of Labor (AMTSL) drug of choice","a":"Oxytocin 10 IU IM","n":5},
+      {"t":"Most common type of episiotomy performed in India","a":"Mediolateral episiotomy","n":5},
+      {"t":"Alert line and action line in WHO Partograph are separated by","a":"4 hours","n":5},
+      {"t":"Bishop's score >= 8 indicates","a":"Favorable cervix for induction of labor","n":5},
+      {"t":"Dose of Anti-D immunoglobulin given at 28 weeks in Rh-negative unsensitized pregnancy","a":"300 mcg IM","n":5},
+      {"t":"Amniotic Fluid Index (AFI) cutoff defining Oligohydramnios","a":"Less than 5 cm","n":5},
+      {"t":"Uterine artery is a branch of","a":"Internal Iliac artery","n":5},
+      {"t":"Violet discoloration of vagina is called","a":"Chadwick sign","n":5},
+      {"t":"Living ligature of uterus is","a":"Myometrium middle layer","n":5},
+      {"t":"Post partum decidual secretions are known as","a":"Lochia","n":4},
+      {"t":"Sequence of Lochia discharge after delivery","a":"Lochia rubra, serosa, alba","n":4},
+      {"t":"Hormone primarily responsible for milk ejection (let-down reflex)","a":"Oxytocin","n":4},
+      {"t":"JSSK programme includes all in maternal care except","a":"User charges","n":4}
+    ]},
+    {"name":"Obstetrics - High-Risk Pregnancy & Complications","essay":[
+      {"t":"Define Gestational Hypertension, Pre-eclampsia, and Eclampsia. Discuss the etiopathogenesis, clinical features, complications, and management of Eclampsia (Pritchard's regimen).","n":8},
+      {"t":"Define Antepartum Hemorrhage (APH). Classify APH and compare Placenta Previa and Abruptio Placentae. Discuss the management of Placenta Previa.","n":8},
+      {"t":"Define Postpartum Hemorrhage (PPH). Discuss the causes (4 Ts), prevention, and stepwise medical/surgical management of Atonic PPH.","n":8},
+      {"t":"Define Anemia in Pregnancy. Discuss the etiology, maternal and fetal complications, investigations, and management of Iron Deficiency Anemia in pregnancy.","n":7},
+      {"t":"Define Gestational Diabetes Mellitus (GDM). Discuss its screening, diagnostic criteria (DIPSI/IADPSG), maternal-fetal complications, and management during pregnancy and labor.","n":7},
+      {"t":"Discuss the diagnosis, maternal and fetal complications, and intrapartum management of Twin (Multiple) Pregnancy.","n":6},
+      {"t":"Classify Breech Presentation. Discuss the etiology, diagnosis, complications, and assisted breech delivery / management of Breech Presentation.","n":6},
+      {"t":"Define Contracted Pelvis and Cephalopelvic Disproportion (CPD). Discuss its diagnosis, trial of labor, and management of Obstructed Labor.","n":5}
+    ],"short":[
+      {"t":"Ectopic Pregnancy - risk factors, clinical features, diagnosis, and medical/surgical management","n":7},
+      {"t":"Hydatidiform Mole (Molar Pregnancy) - clinical features, snowstorm appearance, evacuation, and follow-up","n":6},
+      {"t":"HELLP Syndrome - diagnostic criteria, complications, and management","n":5},
+      {"t":"Magnesium Sulfate (MgSO4) - mechanism of action, regimens, toxicity signs, and monitoring","n":7},
+      {"t":"Rupture Uterus - causes, clinical features, and management","n":5},
+      {"t":"Heart Disease in Pregnancy - NYHA grading, high-risk lesions, and labor management","n":6},
+      {"t":"Intrauterine Growth Restriction (IUGR / FGR) - types, Doppler changes, and management","n":6},
+      {"t":"Cord Prolapse - etiology, clinical features, and emergency management","n":5},
+      {"t":"Shoulder Dystocia - risk factors, complications, and HELPERR maneuvers","n":5},
+      {"t":"Medical Termination of Pregnancy (MTP) Act (Amended) and 1st/2nd trimester methods","n":6},
+      {"t":"Recurrent Pregnancy Loss (RPL) - causes and evaluation","n":4},
+      {"t":"Preterm Labor and Premature Rupture of Membranes (PROM/PPROM) - tocolytics and steroids","n":5},
+      {"t":"Post-Term Pregnancy - complications and management","n":4},
+      {"t":"Cervical Incompetence - diagnosis and cerclage operations (McDonald/Shirodkar)","n":4},
+      {"t":"Forceps Delivery and Ventouse (Vacuum Extraction) - indications and prerequisites","n":5},
+      {"t":"Cesarean Section (LSCS) - indications, steps, and complications","n":5},
+      {"t":"Intrauterine Fetal Death (IUFD) - diagnosis and management","n":4}
+    ],"mcq":[
+      {"t":"Drug of choice for prevention and control of seizures in Eclampsia","a":"Magnesium sulfate (MgSO4)","n":6},
+      {"t":"Earliest clinical sign of Magnesium sulfate toxicity","a":"Loss of patellar (deep tendon) reflex","n":5},
+      {"t":"Antidote for Magnesium sulfate toxicity","a":"Intravenous Calcium gluconate (10%)","n":5},
+      {"t":"Painless, causeless, recurrent bright red vaginal bleeding in third trimester suggests","a":"Placenta previa","n":5},
+      {"t":"Vaginal examination is strictly contraindicated in suspected","a":"Placenta previa","n":5},
+      {"t":"Most common cause of Postpartum Hemorrhage (PPH)","a":"Uterine atony","n":6},
+      {"t":"Most common type of anemia in pregnancy in India","a":"Iron deficiency anemia","n":5},
+      {"t":"DIPSI diagnostic cutoff for Gestational Diabetes Mellitus (2-hr plasma glucose after 75g glucose)","a":">= 140 mg/dL","n":5},
+      {"t":"Most common presentation in Twin pregnancy","a":"Both vertex","n":4},
+      {"t":"Most common site of Ectopic Pregnancy","a":"Ampulla of fallopian tube","n":5},
+      {"t":"Snowstorm appearance on ultrasound is classic for","a":"Hydatidiform mole (Complete mole)","n":5},
+      {"t":"HELLP syndrome stands for Hemolysis, Elevated Liver enzymes, and","a":"Low Platelets","n":5},
+      {"t":"McRoberts maneuver and suprapubic pressure are first-line steps for","a":"Shoulder dystocia","n":5},
+      {"t":"MTP Act with recent modification allows termination of pregnancy upto","a":"24 weeks","n":6},
+      {"t":"All are causes of Oligohydramnios except","a":"Esophageal atresia","n":5},
+      {"t":"Most common cause of thrombocytopenia in pregnancy is","a":"Gestational","n":4},
+      {"t":"Ideal time for cervical cerclage (McDonald operation) in cervical incompetence","a":"14 weeks of gestation","n":4}
+    ]},
+    {"name":"Gynecology - General & Reproductive Endocrinology","essay":[
+      {"t":"Define Abnormal Uterine Bleeding (AUB). Discuss the FIGO PALM-COEIN classification, investigations, and management of AUB in a perimenopausal woman.","n":7},
+      {"t":"Define Pelvic Organ Prolapse (Genital Prolapse). Discuss the supports of uterus, clinical features, POP-Q staging, differential diagnosis, and surgical management of Uterovaginal Prolapse.","n":7},
+      {"t":"Define Polycystic Ovarian Syndrome (PCOS). Discuss the Rotterdam criteria, pathophysiology, clinical features, long-term metabolic risks, and management of PCOS.","n":7},
+      {"t":"Define Infertility. Discuss the male and female causes, diagnostic workup, and management of Anovulatory and Tubal Factor Infertility.","n":6},
+      {"t":"Discuss the theories of pathogenesis, clinical features, staging, and medical/surgical management of Endometriosis.","n":6},
+      {"t":"Classify Fibroid Uterus (Leiomyoma). Discuss its clinical features, secondary changes, complications, and medical/surgical management.","n":6},
+      {"t":"Define Primary and Secondary Amenorrhea. Discuss the causes and stepwise diagnostic evaluation of Primary Amenorrhea.","n":5}
+    ],"short":[
+      {"t":"Adenomyosis - clinical features, USG/MRI findings, and comparison with fibroid","n":5},
+      {"t":"Pelvic Inflammatory Disease (PID) - organisms, CDC diagnostic criteria, complications, and treatment","n":6},
+      {"t":"Tubo-Ovarian Mass - differential diagnosis and management","n":4},
+      {"t":"Vesicovaginal Fistula (VVF) - causes, three-swab test, and surgical principles","n":5},
+      {"t":"Stress Urinary Incontinence (SUI) - pathophysiology, Bonney's test, and management","n":5},
+      {"t":"Menopause and Hormone Replacement Therapy (HRT) - indications, contraindications, and risks","n":5},
+      {"t":"Intrauterine Contraceptive Devices (IUCD - CuT 380A / LNG-IUS) - mechanism, insertion, and complications","n":6},
+      {"t":"Combined Oral Contraceptive Pills (COCPs) - mechanism, non-contraceptive benefits, and contraindications","n":5},
+      {"t":"Emergency Contraception - methods and regimens","n":5},
+      {"t":"Permanent Sterilization (Tubectomy - Pomeroy's, laparoscopic) and failure rates","n":4},
+      {"t":"Dysmenorrhea (Primary vs Secondary) - clinical features and management","n":4},
+      {"t":"Premenstrual Syndrome (PMS)","n":3},
+      {"t":"Vaginal Discharge (Trichomoniasis, Candidiasis, Bacterial Vaginosis) - syndromic management","n":5},
+      {"t":"Genital Tuberculosis - clinical features, diagnosis, and management","n":5},
+      {"t":"Bartholin's Cyst and Abscess - marsupialization","n":4},
+      {"t":"Imperforate Hymen and Hematocolpos","n":4},
+      {"t":"Mullerian Anomalies (Bicornuate, Septate Uterus, MRKH Syndrome)","n":4}
+    ],"mcq":[
+      {"t":"Structural causes in FIGO PALM-COEIN classification of AUB","a":"Polyp, Adenomyosis, Leiomyoma, Malignancy","n":5},
+      {"t":"First-line management of AUB due to anovulation in adolescents","a":"Combined oral contraceptives","n":5},
+      {"t":"Most important ligament supporting the uterus against prolapse","a":"Mackenrodt's (Cardinal) ligament","n":5},
+      {"t":"Rotterdam criteria for PCOS require 2 out of 3: oligo/anovulation, hyperandrogenism, and","a":"Polycystic ovaries on ultrasound","n":5},
+      {"t":"Drug of choice for ovulation induction in PCOS","a":"Letrozole","n":5},
+      {"t":"Most common site of Endometriosis","a":"Ovary (Chocolate cyst)","n":5},
+      {"t":"Most common type of uterine fibroid (leiomyoma)","a":"Intramural fibroid","n":5},
+      {"t":"Most common secondary degeneration in fibroid during pregnancy","a":"Red (carneous) degeneration","n":4},
+      {"t":"Most common cause of Primary Amenorrhea with absent uterus","a":"Mullerian agenesis (MRKH syndrome)","n":4},
+      {"t":"Most common cause of Vesicovaginal Fistula (VVF) in developing countries","a":"Obstructed labor","n":5},
+      {"t":"Gold standard test to confirm Stress Urinary Incontinence","a":"Urodynamic study","n":4},
+      {"t":"Mechanism of action of Copper-T 380A IUCD","a":"Inhibition of fertilization by spermicidal copper ions","n":5},
+      {"t":"Drug of choice for emergency contraception within 72 hours","a":"Levonorgestrel 1.5 mg single dose","n":5},
+      {"t":"Clue cells on wet mount microscopy are diagnostic of","a":"Bacterial vaginosis","n":5},
+      {"t":"Strawberry vagina and frothy greenish discharge are caused by","a":"Trichomonas vaginalis","n":4},
+      {"t":"Treatment of choice for Bartholin's cyst/abscess to prevent recurrence","a":"Marsupialization","n":4}
+    ]},
+    {"name":"Gynecologic Oncology","essay":[
+      {"t":"Discuss the etiology (HPV), premalignant lesions, screening methods, FIGO staging, clinical features, and stage-wise management of Carcinoma Cervix.","n":8},
+      {"t":"Discuss the risk factors, pathology, clinical features, FIGO staging, and management of Endometrial Carcinoma.","n":6},
+      {"t":"Classify Ovarian Tumors (WHO). Discuss the clinical features, tumor markers, FIGO staging, and management of Epithelial Ovarian Carcinoma.","n":7},
+      {"t":"Discuss the classification, clinical features, FIGO scoring, and management of Gestational Trophoblastic Neoplasia (GTN / Choriocarcinoma).","n":5}
+    ],"short":[
+      {"t":"Pap Smear (Bethesda system) and VIA/VILI Screening for Cervical Cancer","n":6},
+      {"t":"Cervical Intraepithelial Neoplasia (CIN) and Colposcopy","n":6},
+      {"t":"HPV Vaccination - types, schedule, and mechanism","n":5},
+      {"t":"Choriocarcinoma - pathology, diagnosis, and chemotherapy","n":5},
+      {"t":"Dermoid Cyst (Mature Cystic Teratoma) of Ovary - clinical features and complications","n":5},
+      {"t":"Krukenberg Tumor - pathology and primary sites","n":4},
+      {"t":"Ovarian Torsion - clinical features and management","n":4},
+      {"t":"Postmenopausal Bleeding - causes and evaluation","n":5},
+      {"t":"Vulvar Carcinoma and Paget's Disease of Vulva","n":3},
+      {"t":"Wertheim's Hysterectomy (Radical Hysterectomy) - structures removed and complications","n":4}
+    ],"mcq":[
+      {"t":"Most common histological type of Carcinoma Cervix","a":"Squamous cell carcinoma","n":5},
+      {"t":"High-risk HPV serotypes most commonly causing Carcinoma Cervix","a":"HPV 16 and 18","n":5},
+      {"t":"Most common cause of death in Carcinoma Cervix","a":"Uremia due to ureteric obstruction","n":5},
+      {"t":"Earliest symptom of Endometrial Carcinoma","a":"Postmenopausal bleeding","n":5},
+      {"t":"Most common type of Ovarian Tumor overall","a":"Epithelial ovarian tumor (Serous cystadenocarcinoma)","n":5},
+      {"t":"Tumor marker elevated in Epithelial Ovarian Carcinoma","a":"CA-125","n":5},
+      {"t":"Which gynecologic malignancy has the worst prognosis?","a":"Ovarian","n":5},
+      {"t":"Most common site of metastasis in Choriocarcinoma","a":"Lungs","n":5},
+      {"t":"Drug of choice for low-risk Gestational Trophoblastic Neoplasia","a":"Methotrexate","n":5},
+      {"t":"Benign ovarian tumor containing hair, teeth, and sebaceous material","a":"Mature cystic teratoma (Dermoid cyst)","n":4},
+      {"t":"Signet-ring cells in bilateral ovarian tumors metastasizing from stomach","a":"Krukenberg tumor","n":4}
+    ]}
+  ]},
+  {"name":"Pediatrics","systems":[
+    {"name":"Neonatology","essay":[
+      {"t":"Define Neonatal Sepsis. Classify neonatal sepsis (Early vs Late onset) and discuss its etiology, risk factors, clinical features, septic screen, and management.","n":7},
+      {"t":"Discuss the causes, pathophysiology, clinical assessment (Kramer's rule), Bhutani nomogram, complications (Kernicterus), and management (Phototherapy, Exchange Transfusion) of Neonatal Hyperbilirubinemia.","n":7},
+      {"t":"Discuss the etiopathogenesis, clinical features, Silverman-Anderson / Downes score, prevention (antenatal steroids), and management (Surfactant, CPAP) of Respiratory Distress Syndrome (HMD) in a preterm neonate.","n":6},
+      {"t":"Define Perinatal Asphyxia (Birth Asphyxia). Discuss the Neonatal Resuscitation Program (NRP) algorithm, Sarnat staging of Hypoxic-Ischemic Encephalopathy (HIE), and therapeutic hypothermia.","n":6},
+      {"t":"Define Low Birth Weight (LBW), Preterm, and Small for Gestational Age (SGA). Discuss the problems of a preterm baby and management of a Very Low Birth Weight (VLBW) neonate.","n":5}
+    ],"short":[
+      {"t":"Kangaroo Mother Care (KMC) - components, eligibility, and benefits","n":7},
+      {"t":"Neonatal Hypoglycemia - high-risk neonates, screening, and management","n":6},
+      {"t":"Meconium Aspiration Syndrome (MAS) - pathophysiology, clinical features, and management","n":5},
+      {"t":"Necrotizing Enterocolitis (NEC) - Bell's staging, X-ray findings, and management","n":5},
+      {"t":"Hemorrhagic Disease of Newborn (Vitamin K Deficiency Bleeding) - types and prophylaxis","n":5},
+      {"t":"Exclusive Breastfeeding - advantages, composition of colostrum vs mature milk, and Baby-Friendly Hospital Initiative (BFHI)","n":6},
+      {"t":"Neonatal Hypothermia - mechanisms of heat loss, warm chain, and management","n":5},
+      {"t":"Neonatal Seizures - causes, types, and stepwise anticonvulsant management","n":5},
+      {"t":"Congenital Rubella Syndrome and TORCH Infections","n":4},
+      {"t":"Cephalhematoma vs Caput Succedaneum","n":5},
+      {"t":"Apgar Score - components and interpretation","n":4},
+      {"t":"Persistent Pulmonary Hypertension of Newborn (PPHN)","n":3}
+    ],"mcq":[
+      {"t":"Most common organism causing early-onset neonatal sepsis in India","a":"Klebsiella pneumoniae and E. coli","n":5},
+      {"t":"All the following are risk factors for early-onset sepsis in neonates EXCEPT","a":"Elective caesarean section","n":5},
+      {"t":"Kramer's rule for dermal staining of palms and soles indicates serum bilirubin above","a":"15 mg/dL","n":5},
+      {"t":"Mechanism of action of phototherapy in neonatal jaundice","a":"Structural isomerization (Lumirubin formation)","n":5},
+      {"t":"Deficiency of which substance causes Respiratory Distress Syndrome (Hyaline Membrane Disease) in preterms","a":"Pulmonary surfactant","n":5},
+      {"t":"Shake test on gastric aspirate assesses","a":"Fetal lung maturity (Surfactant)","n":4},
+      {"t":"Initial step in Neonatal Resuscitation Program (NRP) for a non-vigorous baby","a":"Warm, dry, stimulate, and clear airway","n":5},
+      {"t":"Bag and mask ventilation is contraindicated in","a":"Diaphragmatic hernia","n":5},
+      {"t":"Best indicator of effective positive pressure ventilation in a newborn","a":"Rising heart rate","n":5},
+      {"t":"Skin-to-skin contact and exclusive breastfeeding are core components of","a":"Kangaroo Mother Care (KMC)","n":5},
+      {"t":"Blood glucose cutoff defining Neonatal Hypoglycemia","a":"Less than 40 mg/dL","n":5},
+      {"t":"Pneumatosis intestinalis on abdominal X-ray is diagnostic of","a":"Necrotizing enterocolitis (NEC)","n":5},
+      {"t":"Vitamin K dose given at birth to prevent Hemorrhagic Disease of Newborn","a":"1 mg IM (0.5 mg if <1000g)","n":5},
+      {"t":"Commonest type of seizure in newborn is","a":"Subtle","n":5},
+      {"t":"The characteristic feature of cephalhematoma is","a":"Does not cross suture line","n":5},
+      {"t":"A term neonate fails to pass meconium within 48 hours. Which condition should be suspected?","a":"Hirschsprung disease","n":4}
+    ]},
+    {"name":"Growth, Development & Nutrition","essay":[
+      {"t":"Define Severe Acute Malnutrition (SAM). Discuss the WHO diagnostic criteria, pathophysiology, 10 steps of inpatient management (stabilization and rehabilitation phases), and complications of SAM.","n":8},
+      {"t":"Discuss the etiology, pathophysiology, clinical features, radiological findings, biochemical changes, and management of Nutritional Rickets and Vitamin D Resistant Rickets.","n":7},
+      {"t":"Describe normal physical growth and developmental milestones (gross motor, fine motor, language, social) in the first 2 years of life. Discuss red flag signs of developmental delay.","n":6},
+      {"t":"Discuss the National Immunization Schedule (UIP) in India, cold chain maintenance, and newer vaccines (Rotavirus, PCV, MR, JE).","n":6}
+    ],"short":[
+      {"t":"Kwashiorkor vs Marasmus - clinical and biochemical differences","n":6},
+      {"t":"Vitamin A Deficiency - ocular manifestations (WHO classification) and prophylaxis schedule","n":6},
+      {"t":"Cold Chain Equipment and Vaccine Vial Monitor (VVM)","n":5},
+      {"t":"Breath-Holding Spells - types and management","n":4},
+      {"t":"Pica and Nocturnal Enuresis - causes and management","n":4},
+      {"t":"Iron Deficiency Anemia in Children - etiology, peripheral smear, and management","n":5},
+      {"t":"Scurvy (Vitamin C Deficiency) - clinical and radiological features","n":4},
+      {"t":"Infant and Young Child Feeding (IYCF) Guidelines and Complementary Feeding","n":5},
+      {"t":"Short Stature - classification, causes, and diagnostic approach","n":4},
+      {"t":"Failure to Thrive (FTT) - etiology and evaluation","n":4},
+      {"t":"Cerebral Palsy - etiology, types, and multidisciplinary management","n":4},
+      {"t":"Attention Deficit Hyperactivity Disorder (ADHD) and Autism Spectrum Disorder","n":3}
+    ],"mcq":[
+      {"t":"Birth weight doubles by 5 months and triples by","a":"1 year","n":5},
+      {"t":"The rate of increase in head size during first 3 months after birth","a":"2 cm/month","n":5},
+      {"t":"Immature Pincer grasp is attained at","a":"6 months","n":5},
+      {"t":"A child climbs stairs with alternate feet and rides a tricycle. These developments correspond to what age?","a":"3 years","n":4},
+      {"t":"Mid-upper arm circumference (MUAC) cutoff for Severe Acute Malnutrition (SAM)","a":"Less than 11.5 cm","n":5},
+      {"t":"First step in inpatient management of Severe Acute Malnutrition","a":"Treat and prevent hypoglycemia","n":5},
+      {"t":"Earliest radiological sign of Rickets","a":"Widening and fraying of metaphysis","n":5},
+      {"t":"Cardinal differentiating feature between Kwashiorkor and Marasmus","a":"Pitting edema in Kwashiorkor","n":5},
+      {"t":"Earliest clinical symptom of Vitamin A deficiency","a":"Night blindness (XN)","n":5},
+      {"t":"As per WHO classification of xerophthalmia, corneal xerosis is","a":"X2","n":4},
+      {"t":"All the below vaccines are administered by subcutaneous route except","a":"Pentavalent vaccine","n":4},
+      {"t":"Vaccine most sensitive to heat in the cold chain","a":"Oral Polio Vaccine (OPV)","n":5},
+      {"t":"Vaccine damaged by freezing (freeze-sensitive)","a":"Pentavalent / DPT / Hepatitis B","n":5},
+      {"t":"Periconceptional supplementation of which vitamin prevents Neural Tube Defects","a":"Folic acid","n":5},
+      {"t":"Deficiency of which vitamin causes dementia, dermatitis and diarrhoea?","a":"Niacin","n":5}
+    ]},
+    {"name":"Systemic Pediatrics & Infectious Diseases","essay":[
+      {"t":"Classify Congenital Heart Diseases. Discuss the pathophysiology, clinical features, complications, and management of Tetralogy of Fallot (TOF) and Hypercyanotic (Tet) Spells.","n":7},
+      {"t":"Discuss the etiology, clinical features, WHO assessment of dehydration, and WHO management plans (Plan A, B, C) of Acute Diarrheal Disease and Persistent Diarrhea in children.","n":7},
+      {"t":"Define Nephrotic Syndrome in children. Discuss the etiology, clinical features, investigations, KDIGO steroid therapy regimen, and complications of Minimal Change Disease.","n":7},
+      {"t":"Discuss the etiology, clinical features, CSF analysis, complications, and management of Acute Bacterial (Pyogenic) Meningitis in children.","n":6},
+      {"t":"Discuss the clinical features, diagnostic algorithm (NTEP), CBNAAT, complications, and treatment regimens of Pediatric Tuberculosis.","n":6},
+      {"t":"Discuss the clinical features, diagnostic criteria, complications, and management of Dengue Fever and Enteric Fever in children.","n":5},
+      {"t":"Discuss the etiology, clinical features, Jones criteria, and management of Acute Rheumatic Fever in children.","n":5}
+    ],"short":[
+      {"t":"Febrile Seizures - simple vs complex, differential diagnosis, and management","n":7},
+      {"t":"Acute Post-Streptococcal Glomerulonephritis (APSGN) in children - clinical features and complications","n":6},
+      {"t":"Ventricular Septal Defect (VSD) and Patent Ductus Arteriosus (PDA) - hemodynamics and complications","n":5},
+      {"t":"Acute Bronchiolitis - etiology (RSV), clinical features, and management","n":6},
+      {"t":"Croup (Acute Laryngotracheobronchitis) - steeple sign and management","n":5},
+      {"t":"Wilms' Tumor (Nephroblastoma) vs Neuroblastoma","n":5},
+      {"t":"Down Syndrome (Trisomy 21) - clinical features, associated anomalies, and genetic counseling","n":6},
+      {"t":"Juvenile Idiopathic Arthritis (JIA) - classification and management","n":4},
+      {"t":"Henoch-Schonlein Purpura (IgA Vasculitis) - clinical tetrad and management","n":5},
+      {"t":"Kawasaki Disease - diagnostic criteria, coronary aneurysms, and IVIG therapy","n":5},
+      {"t":"Acute Lymphoblastic Leukemia (ALL) in Children - clinical features and prognosis","n":4},
+      {"t":"Beta-Thalassemia Major - clinical features, transfusion regimen, and iron chelation","n":5},
+      {"t":"Hydrocephalus in Children - causes, clinical signs, and management","n":4},
+      {"t":"Scorpion Sting and Kerosene Poisoning in Children","n":4},
+      {"t":"Empyema Thoracis in Children - stages and management","n":4}
+    ],"mcq":[
+      {"t":"Most common congenital heart disease overall","a":"Ventricular Septal Defect (VSD)","n":5},
+      {"t":"Which among these is a cyanotic congenital heart disease with decreased pulmonary blood flow?","a":"Tetralogy of Fallot","n":5},
+      {"t":"Boot-shaped heart (Coeur en sabot) on chest X-ray is seen in","a":"Tetralogy of Fallot","n":5},
+      {"t":"Egg on side appearance in chest x-ray is seen with which cardiac condition","a":"Transposition of Great Arteries (TGA)","n":5},
+      {"t":"What is the osmolarity of WHO ORS?","a":"245 mmol/L","n":6},
+      {"t":"Drug given for 14 days to reduce duration and severity of acute diarrhea in children","a":"Zinc","n":5},
+      {"t":"Most common cause of Nephrotic Syndrome in children","a":"Minimal change disease","n":5},
+      {"t":"Nephrotic range proteinuria is","a":"40 mg/m2/hr","n":5},
+      {"t":"Abnormal curvature of the penis in a child with Hypospadias is called","a":"Chordee","n":5},
+      {"t":"12-year-old boy with gross haematuria, hard of hearing, vision defects, and family history of renal disease in maternal uncle","a":"Alport syndrome","n":5},
+      {"t":"All are predisposing factors of UTI in infants except","a":"Bad child rearing practices","n":5},
+      {"t":"5-year-old child with generalized tonic-clonic seizure and blood glucose 30 mg/dL. Most appropriate immediate management?","a":"Intravenous dextrose 10%","n":5},
+      {"t":"Most common causative organism of Acute Bronchiolitis in infants","a":"Respiratory Syncytial Virus (RSV)","n":5},
+      {"t":"Steeple sign in neck X-ray is seen in","a":"Acute laryngotracheobronchitis","n":5},
+      {"t":"In lateral neck X-ray \"thumb sign\" was seen. What is the most likely diagnosis?","a":"Epiglottitis","n":5},
+      {"t":"3-year-old child with painless abdominal mass crossing the midline","a":"Neuroblastoma","n":4},
+      {"t":"Most common chromosomal abnormality in Down Syndrome","a":"Trisomy 21 (Nondisjunction)","n":5},
+      {"t":"6-year-old child with purpuric rash on lower limbs, abdominal pain, arthralgia, and haematuria","a":"Henoch-Schönlein purpura","n":4},
+      {"t":"Drug of choice for Kawasaki Disease to prevent coronary artery aneurysms","a":"Intravenous Immunoglobulin (IVIG) + Aspirin","n":5}
+    ]}
+  ]},
+  {"name":"ENT","systems":[
+    {"name":"Ear","essay":[
+      {"t":"Define Chronic Suppurative Otitis Media (CSOM). Classify CSOM and compare Tubotympanic (Safe) and Atticoantral (Unsafe) types. Discuss the pathology and surgical management of Atticoantral CSOM.","n":8},
+      {"t":"Enumerate the extracranial and intracranial complications of CSOM. Discuss the clinical features, investigations, and management of Acute Mastoiditis, Lateral Sinus Thrombosis, and Otogenic Brain Abscess.","n":7},
+      {"t":"Discuss the etiopathogenesis, pathology, clinical features, audiological findings, differential diagnosis, and management (Stapedectomy) of Otosclerosis.","n":7},
+      {"t":"Discuss the etiopathogenesis, clinical features, diagnostic criteria, investigations, and medical/surgical management of Meniere's Disease.","n":6},
+      {"t":"Discuss the etiology, pathology, clinical features, stages, and management of Acute Suppurative Otitis Media (ASOM).","n":6},
+      {"t":"Discuss the anatomy of the Facial Nerve, causes of Facial Nerve Palsy, topographic localization tests, and management of Bell's Palsy and Traumatic Facial Palsy.","n":5}
+    ],"short":[
+      {"t":"Cholesteatoma - classification, theories of origin, and mechanism of bone destruction","n":7},
+      {"t":"Tuning Fork Tests (Rinne's, Weber's, Absolute Bone Conduction, Gelle's) and interpretation","n":7},
+      {"t":"Pure Tone Audiometry (PTA) and Impedance Audiometry (Tympanometry)","n":6},
+      {"t":"Otomycosis - etiology, clinical features, and treatment","n":6},
+      {"t":"Malignant Otitis Externa (Necrotizing Otitis Externa) - etiology, clinical features, and management","n":6},
+      {"t":"Serous Otitis Media (Otitis Media with Effusion / Glue Ear) - etiology, clinical features, and myringotomy/grommet","n":6},
+      {"t":"Benign Paroxysmal Positional Vertigo (BPPV) - pathophysiology, Dix-Hallpike test, and Epley's maneuver","n":5},
+      {"t":"Presbycusis and Noise-Induced Hearing Loss (NIHL)","n":4},
+      {"t":"Cochlear Implant - components, indications, and rehabilitation","n":4},
+      {"t":"Acoustic Neuroma (Vestibular Schwannoma) - clinical features and diagnosis","n":4},
+      {"t":"Glomus Jugulare and Glomus Tympanicum - clinical features and signs","n":4},
+      {"t":"Furuncle of External Auditory Canal vs Acute Mastoiditis","n":4},
+      {"t":"Sudden Sensorineural Hearing Loss (SSNHL) - causes and management","n":4},
+      {"t":"Mastoidectomy - types (Cortical, Radical, Modified Radical) and indications","n":5},
+      {"t":"Myringoplasty and Tympanoplasty - types (Wullstein classification)","n":4}
+    ],"mcq":[
+      {"t":"Tympanic membrane perforation located in pars tensa with central rim is","a":"Tubotympanic (Safe) CSOM","n":5},
+      {"t":"Attic or marginal perforation with foul-smelling scanty discharge indicates","a":"Atticoantral (Unsafe) CSOM","n":5},
+      {"t":"Most common intracranial complication of CSOM","a":"Meningitis (followed by brain abscess)","n":5},
+      {"t":"Griesinger's sign (edema over mastoid) is seen in","a":"Lateral sinus thrombosis","n":4},
+      {"t":"Carhart's notch at 2000 Hz on pure tone audiogram is characteristic of","a":"Otosclerosis","n":5},
+      {"t":"Schwartz sign (flamingo pink tympanic membrane) is seen in","a":"Active otosclerosis","n":5},
+      {"t":"Triad of Meniere's disease includes episodic vertigo, tinnitus, and","a":"Fluctuating sensorineural hearing loss","n":5},
+      {"t":"5-year-old boy underwent Grommet insertion and developed difficulty tasting ice cream. Most likely cause?","a":"Injury to chorda tympani","n":6},
+      {"t":"In which disorder will the patient have a flat shaped (Type B) audiogram?","a":"Otitis media with effusion","n":6},
+      {"t":"Most common organism causing Otomycosis","a":"Aspergillus niger","n":5},
+      {"t":"Malignant otitis externa in elderly diabetics is most commonly caused by","a":"Pseudomonas aeruginosa","n":5},
+      {"t":"Diagnostic positional maneuver for Benign Paroxysmal Positional Vertigo (BPPV)","a":"Dix-Hallpike maneuver","n":5},
+      {"t":"Rinne's test negative (BC > AC) indicates","a":"Conductive hearing loss","n":5},
+      {"t":"In Right Middle Ear pathology, Weber's test will be","a":"Lateralised to Right side","n":5},
+      {"t":"Pinna develops from","a":"1st and 2nd pharyngeal arch","n":5},
+      {"t":"In a Congenital Deaf-Mute child, cochlear nerve is absent in MRI. Surgery advised?","a":"Brainstem Implant","n":5},
+      {"t":"Which nystagmus is noticed in Fitzgerald-Hallpike Bithermal Caloric test normally?","a":"Cold opposite Warm same side","n":5},
+      {"t":"In which case does the tympanic membrane appear blue?","a":"Cholesterol Granuloma","n":5},
+      {"t":"Function of ear ossicles","a":"Impedance matching","n":4},
+      {"t":"Sensory nerve supply of middle ear cavity is provided by","a":"Glossopharyngeal nerve","n":4}
+    ]},
+    {"name":"Nose & Paranasal Sinuses","essay":[
+      {"t":"Define Epistaxis. Discuss the blood supply of nasal septum (Little's area and Woodruff's plexus), etiology, and stepwise management of Anterior and Posterior Epistaxis.","n":7},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, investigations, and management of Chronic Rhinosinusitis and Nasal Polyposis (Antrochoanal vs Ethmoidal polyp).","n":7},
+      {"t":"Discuss the etiology, clinical features, orbital/intracranial complications, and management of Acute Maxillary Sinusitis and Acute Invasive Fungal Sinusitis (Mucormycosis).","n":6},
+      {"t":"Discuss the etiology, types, clinical features, complications, and surgical management of Deviated Nasal Septum (SMR vs Septoplasty).","n":6},
+      {"t":"Discuss the etiology, clinical features, staging, investigations, and management of Nasopharyngeal Carcinoma and Inverted Papilloma.","n":5}
+    ],"short":[
+      {"t":"Little's Area (Kiesselbach's Plexus) and Woodruff's Plexus","n":7},
+      {"t":"Antrochoanal Polyp vs Ethmoidal Polyp - differences and management","n":7},
+      {"t":"Allergic Rhinitis - pathophysiology, clinical features, ARIA classification, and management","n":6},
+      {"t":"Atrophic Rhinitis (Ozena) - etiology, clinical features, and medical/surgical management","n":6},
+      {"t":"Functional Endoscopic Sinus Surgery (FESS) - principles, indications, and complications","n":6},
+      {"t":"Osteomeatal Complex (OMC) - anatomy and applied significance","n":5},
+      {"t":"CSF Rhinorrhea - causes, beta-2 transferrin, localization, and management","n":5},
+      {"t":"Rhinosporidiosis and Rhinoscleroma - etiology, clinical features, and treatment","n":5},
+      {"t":"Orbital Complications of Sinusitis (Chandler's classification)","n":5},
+      {"t":"Septal Hematoma and Septal Abscess - complications (saddle nose) and management","n":4},
+      {"t":"Choanal Atresia - clinical features and management","n":4},
+      {"t":"Caldwell-Luc Operation - indications, procedure, and complications","n":4},
+      {"t":"Vasomotor Rhinitis and Rhinitis Medicamentosa","n":3},
+      {"t":"Maxillary Sinus Carcinoma - Ohngren's line, clinical features, and management","n":4}
+    ],"mcq":[
+      {"t":"Little's area (Kiesselbach's plexus) is located in","a":"Anteroinferior part of nasal septum","n":5},
+      {"t":"Most common site of Posterior Epistaxis","a":"Woodruff's plexus","n":5},
+      {"t":"The common cause of Epistaxis in an adult is","a":"Hypertension","n":5},
+      {"t":"Most common cause of Epistaxis in children","a":"Trauma (Nose picking)","n":4},
+      {"t":"Antrochoanal polyp arises from","a":"Maxillary sinus","n":5},
+      {"t":"Which nasal condition is associated with Kartagener's syndrome?","a":"Nasal polyp","n":4},
+      {"t":"40-year-old diabetic patient with black necrotic nasal mass / nasal discharge and unilateral proptosis","a":"Mucormycosis","n":5},
+      {"t":"In which surgery is Freer incision used?","a":"Septoplasty","n":6},
+      {"t":"Antrum of Highmore is","a":"Maxillary sinus","n":6},
+      {"t":"Marker specific for diagnosing CSF rhinorrhea","a":"Beta-2 transferrin","n":5},
+      {"t":"Rhinosporidiosis is caused by","a":"Rhinosporidium seeberi","n":5},
+      {"t":"Orbital cellulitis most commonly occurs after which sinus infection?","a":"Ethmoidal","n":4},
+      {"t":"Nasolacrimal duct opens into","a":"Inferior meatus","n":4},
+      {"t":"Tumour arising from olfactory nasal mucosa is","a":"Esthesioneuroblastoma","n":5},
+      {"t":"Vidian neurectomy is advised in","a":"Vasomotor Rhinitis","n":5},
+      {"t":"Ohngren's line is used for prognostic staging of","a":"Maxillary sinus carcinoma","n":4}
+    ]},
+    {"name":"Throat (Pharynx, Larynx & Head-Neck)","essay":[
+      {"t":"Discuss the etiology, clinical features, differential diagnosis of membrane over tonsil, complications, and management of Acute Tonsillitis and Peritonsillar Abscess (Quinsy).","n":7},
+      {"t":"Discuss the etiology, pathology, clinical features, investigations, and management of Juvenile Nasopharyngeal Angiofibroma (JNA).","n":6},
+      {"t":"Discuss the etiology, risk factors, clinical features (comparing Glottic, Supraglottic, Subglottic), TNM staging, investigations, and management of Carcinoma Larynx.","n":7},
+      {"t":"Define Stridor. Discuss the causes of stridor in infants, children, and adults. Discuss the indications, surgical steps, postoperative care, and complications of Tracheostomy.","n":7},
+      {"t":"Discuss the deep neck spaces, etiology, clinical features, airway management, and surgical drainage of Retropharyngeal Abscess and Ludwig's Angina.","n":5}
+    ],"short":[
+      {"t":"Waldeyer's Ring and Adenoids (Adenoid Facies and Adenoidectomy)","n":6},
+      {"t":"Quinsy (Peritonsillar Abscess) - clinical features and drainage","n":6},
+      {"t":"Retropharyngeal Abscess (Acute vs Chronic) - clinical features and X-ray findings","n":5},
+      {"t":"Ludwig's Angina - anatomy of submandibular space, clinical features, and management","n":6},
+      {"t":"Plummer-Vinson Syndrome (Paterson-Brown-Kelly Syndrome) - triad and premalignant potential","n":5},
+      {"t":"Vocal Cord Paralysis - causes, Semon's law, clinical presentation, and management","n":6},
+      {"t":"Vocal Nodules (Singer's Nodes) vs Vocal Polyp","n":5},
+      {"t":"Acute Epiglottitis - etiology, thumb sign, clinical features, and management","n":5},
+      {"t":"Tracheostomy - indications, types, and postoperative care","n":7},
+      {"t":"Foreign Body in Bronchus - clinical stages, X-ray signs, and bronchoscopy","n":5},
+      {"t":"Laryngomalacia - clinical features and management","n":4},
+      {"t":"Tonsillectomy - indications, contraindications, and hemorrhage management","n":5},
+      {"t":"Zenker's Diverticulum (Pharyngeal Pouch) - clinical features and management","n":4},
+      {"t":"Submucous Fibrosis (OSMF) - etiology, clinical features, and management","n":4},
+      {"t":"Dysphagia - causes and diagnostic workup","n":4}
+    ],"mcq":[
+      {"t":"Most common organism causing Acute Follicular Tonsillitis","a":"Group A Beta-hemolytic Streptococcus","n":5},
+      {"t":"Hot potato voice and uvula pushed to opposite side are seen in","a":"Quinsy (Peritonsillar abscess)","n":5},
+      {"t":"Epistaxis in an adolescent male (unprovoked torrential nasal bleed) is commonest in","a":"Juvenile Nasopharyngeal Angiofibroma","n":5},
+      {"t":"Investigation contraindicated in suspected Juvenile Nasopharyngeal Angiofibroma","a":"Punch biopsy","n":5},
+      {"t":"Most common site of Carcinoma Larynx","a":"Glottis (Vocal cords)","n":5},
+      {"t":"Earliest symptom of Glottic Carcinoma","a":"Hoarseness of voice","n":5},
+      {"t":"Which of the following is a cause of congenital stridor?","a":"Laryngomalacia","n":6},
+      {"t":"Brawny swelling of submandibular and sublingual spaces pushing tongue upwards","a":"Ludwig's angina","n":5},
+      {"t":"Plummer-Vinson syndrome predisposes to carcinoma of","a":"Post-cricoid region (Hypopharynx)","n":5},
+      {"t":"Most common nerve injured during thyroidectomy causing vocal cord paralysis","a":"Recurrent laryngeal nerve","n":5},
+      {"t":"After tonsillectomy, secondary haemorrhage is due to","a":"Infection","n":6},
+      {"t":"5-year-old child after adenoidectomy developed hypernasality and nasal regurgitation of food","a":"Velopharyngeal insufficiency","n":5},
+      {"t":"Polysomnography (PSG) is a gold standard investigation for","a":"Obstructive Sleep Apnoea","n":4},
+      {"t":"Dysphagia lusoria results from","a":"Abnormal Right Subclavian Artery","n":4},
+      {"t":"Gerlach Tonsil is","a":"Tubal tonsil","n":4}
+    ]}
+  ]},
+  {"name":"Ophthalmology","systems":[
+    {"name":"Anterior Segment (Conjunctiva, Cornea, Lens, Glaucoma & Uvea)","essay":[
+      {"t":"Classify Cataract. Discuss the etiology, stages of maturation, clinical features, preoperative evaluation (biometry), surgical techniques (SICS vs Phacoemulsification), and complications of Senile Cataract.","n":8},
+      {"t":"Define Glaucoma. Classify glaucoma and discuss the etiopathogenesis, clinical features, optic disc changes, visual field defects, investigations, and management of Primary Open-Angle Glaucoma (POAG).","n":7},
+      {"t":"Discuss the etiology, risk factors, clinical features, stages, differential diagnosis of acute red eye, and emergency management of Acute Primary Angle-Closure Glaucoma (PACG).","n":7},
+      {"t":"Discuss the etiology, pathogenesis, clinical features, complications (perforation), and management of Bacterial Corneal Ulcer (Hypopyon Corneal Ulcer).","n":7},
+      {"t":"Classify Uveitis. Discuss the etiology, clinical features, complications, and management of Acute Anterior Uveitis (Iridocyclitis).","n":6},
+      {"t":"Classify Conjunctivitis. Discuss the etiology, clinical features, WHO grading, complications, and SAFE strategy for Trachoma.","n":5}
+    ],"short":[
+      {"t":"Pterygium - etiology, clinical features, complications, and surgical management (conjunctival autograft)","n":6},
+      {"t":"Vernal Keratoconjunctivitis (Spring Catarrh) - clinical forms, Horner-Trantas dots, and management","n":6},
+      {"t":"Ophthalmia Neonatorum - causes according to onset, clinical features, and prophylaxis/treatment","n":5},
+      {"t":"Viral Keratitis (Herpes Simplex Dendritic Ulcer vs Geographic Ulcer) - clinical features and management","n":6},
+      {"t":"Mycotic (Fungal) Corneal Ulcer - etiology, clinical features, and antifungal therapy","n":6},
+      {"t":"Keratoplasty (Penetrating and Lamellar) and Eye Banking","n":5},
+      {"t":"Posterior Capsule Opacification (After-Cataract) - types and Nd:YAG laser capsulotomy","n":5},
+      {"t":"Phacomorphic and Phacolytic Glaucoma - pathogenesis and management","n":5},
+      {"t":"Congenital Glaucoma (Buphthalmos) - clinical features, Haab's striae, and surgery","n":5},
+      {"t":"Granulomatous vs Non-Granulomatous Uveitis - clinical differences","n":5},
+      {"t":"Sympathetic Ophthalmitis - pathogenesis, Dalen-Fuchs nodules, and prevention","n":5},
+      {"t":"Endophthalmitis (Postoperative) - etiology, clinical features, and intravitreal management","n":5},
+      {"t":"Dry Eye Syndrome (Keratoconjunctivitis Sicca) - causes, Schirmer's test, and management","n":4},
+      {"t":"Corneal Transparency - anatomical and physiological factors maintaining transparency","n":4},
+      {"t":"Intraocular Lens (IOL) - types, power calculation (SRK formula), and complications","n":4},
+      {"t":"Alkali vs Acid Chemical Burns of Eye - grading (Roper-Hall) and emergency management","n":5}
+    ],"mcq":[
+      {"t":"Most common type of age-related (senile) cataract","a":"Cortical cataract","n":5},
+      {"t":"Cataract causing second sight (index myopia)","a":"Nuclear cataract","n":5},
+      {"t":"Ideal choice of surgery for immature cataract in a 50-year-old software engineer","a":"Phacoemulsification with foldable IOL","n":4},
+      {"t":"Earliest visual field defect in Primary Open-Angle Glaucoma (POAG)","a":"Paracentral scotoma (followed by Seidel's and Bjerrum scotoma)","n":5},
+      {"t":"Drug of choice for lowering intraocular pressure in Primary Open-Angle Glaucoma","a":"Latanoprost (Prostaglandin analogue)","n":5},
+      {"t":"All are secondary open angle glaucoma except","a":"Neovascular glaucoma","n":5},
+      {"t":"Drug of choice for emergency reduction of IOP in Acute Angle-Closure Glaucoma","a":"Intravenous Mannitol and Acetazolamide","n":5},
+      {"t":"Drug strictly contraindicated in Acute Angle-Closure Glaucoma","a":"Atropine (Mydriatics)","n":5},
+      {"t":"Which organism does not invade intact cornea?","a":"Pseudomonas","n":4},
+      {"t":"Dendritic ulcer with terminal bulbs on fluorescein staining is caused by","a":"Herpes simplex virus","n":5},
+      {"t":"Satellite lesions and feathery margins in a corneal ulcer suggest","a":"Fungal (Mycotic) keratitis","n":5},
+      {"t":"Mutton-fat keratic precipitates are characteristic of","a":"Granulomatous uveitis","n":5},
+      {"t":"SAFE strategy is implemented for the control of","a":"Trachoma","n":5},
+      {"t":"Horner-Trantas dots are seen in","a":"Bulbar vernal keratoconjunctivitis","n":5},
+      {"t":"Most common cause of Ophthalmia Neonatorum worldwide","a":"Chlamydia trachomatis","n":4},
+      {"t":"Most common late complication of cataract surgery","a":"Posterior capsule opacification (After-cataract)","n":5},
+      {"t":"Haab's striae (horizontal breaks in Descemet's membrane) are seen in","a":"Congenital glaucoma (Buphthalmos)","n":4},
+      {"t":"Corneal thickness is measured using","a":"Pachymetry","n":6},
+      {"t":"Corneal endothelial counting is done by","a":"Specular microscope","n":5},
+      {"t":"Corneal collagen cross linking is a treatment for","a":"Keratoconus","n":5},
+      {"t":"Munson's sign is seen in","a":"Keratoconus","n":5},
+      {"t":"Most severe chemical injury to the eye is caused by","a":"Alkali burns","n":5}
+    ]},
+    {"name":"Posterior Segment (Retina, Vitreous & Optic Nerve)","essay":[
+      {"t":"Classify Diabetic Retinopathy (ETDRS). Discuss the pathogenesis, clinical features, fundus findings, OCT/FFA, and management (anti-VEGF, laser photocoagulation) of Diabetic Retinopathy.","n":7},
+      {"t":"Define Retinal Detachment. Classify retinal detachment and discuss the etiology, clinical features, investigations, and surgical management of Rhegmatogenous Retinal Detachment.","n":6},
+      {"t":"Discuss the genetics, clinical presentation, Reese-Ellsworth / International classification, differential diagnosis of Leukocoria, and management of Retinoblastoma.","n":6},
+      {"t":"Classify Optic Neuritis. Discuss the etiology, clinical features, visual field defects, and management of Optic Neuritis (ONTT trial).","n":5}
+    ],"short":[
+      {"t":"Hypertensive Retinopathy - Keith-Wagener-Barker grading and fundus changes","n":6},
+      {"t":"Central Retinal Artery Occlusion (CRAO) - causes, cherry-red spot, and emergency management","n":6},
+      {"t":"Central Retinal Vein Occlusion (CRVO) - ischemic vs non-ischemic, fundus findings, and treatment","n":5},
+      {"t":"Retinopathy of Prematurity (ROP) - risk factors, zones/stages, screening, and treatment","n":5},
+      {"t":"Papilledema vs Papillitis (Optic Neuritis) - clinical and fundus differences","n":7},
+      {"t":"Optic Atrophy - types (primary, secondary, consecutive, glaucomatous) and causes","n":5},
+      {"t":"Retinitis Pigmentosa - triad, inheritance, visual fields, and management","n":5},
+      {"t":"Age-Related Macular Degeneration (ARMD) - dry vs wet and management","n":4},
+      {"t":"Leukocoria (White Pupillary Reflex) - differential diagnosis in a child","n":5},
+      {"t":"Vitreous Hemorrhage - causes, clinical features, and management","n":4},
+      {"t":"Eales' Disease - clinical features and management","n":3}
+    ],"mcq":[
+      {"t":"Earliest ophthalmoscopic sign of Diabetic Retinopathy","a":"Microaneurysms","n":5},
+      {"t":"All are seen in diabetic retinopathy except","a":"Angioid streaks","n":5},
+      {"t":"Hallmark of Proliferative Diabetic Retinopathy","a":"Neovascularization (NVD / NVE)","n":5},
+      {"t":"Most common type of Retinal Detachment","a":"Rhegmatogenous retinal detachment","n":5},
+      {"t":"Most common intraocular malignancy in children","a":"Retinoblastoma","n":5},
+      {"t":"Flexner-Wintersteiner rosettes are characteristic of","a":"Retinoblastoma","n":5},
+      {"t":"Retinoblastoma is associated with","a":"Deletion of q14 band of chromosome 13","n":5},
+      {"t":"Cherry-red spot at macula with cattle-trucking of retinal arterioles is seen in","a":"Central Retinal Artery Occlusion (CRAO)","n":5},
+      {"t":"Splashed-tomato appearance of fundus is characteristic of","a":"Central Retinal Vein Occlusion (CRVO)","n":5},
+      {"t":"Zone and stage screening for Retinopathy of Prematurity is indicated in infants born at","a":"< 34 weeks gestation or < 2000 g birth weight","n":4},
+      {"t":"Ocular feature seen in Papilloedema is","a":"Sixth nerve palsy","n":5},
+      {"t":"Foster Kennedy syndrome is","a":"Ipsilateral optic atrophy and contralateral papilloedema","n":5},
+      {"t":"Visual field defect in optic tract lesion","a":"Incongruous homonymous hemianopia","n":5},
+      {"t":"Bony spicules, arteriolar attenuation, and waxy disc pallor are the triad of","a":"Retinitis pigmentosa","n":5},
+      {"t":"Most common cause of spontaneous Vitreous Hemorrhage in young Indian males","a":"Eales' disease","n":4}
+    ]},
+    {"name":"Optics, Squint, Orbit, Lacrimal System & Community Ophthalmology","essay":[
+      {"t":"Classify Refractive Errors. Discuss the etiology, clinical varieties, fundus changes, complications, and optical/surgical management (LASIK, ICL) of Myopia.","n":6},
+      {"t":"Discuss the anatomy of lacrimal drainage apparatus, etiology, clinical features, investigations (regurgitation test, syringing), and surgical management (DCR vs DCT) of Chronic Dacryocystitis.","n":6},
+      {"t":"Define Proptosis. Classify proptosis and discuss the etiology, clinical evaluation, investigations, and management of Thyroid Eye Disease and Orbital Cellulitis.","n":5}
+    ],"short":[
+      {"t":"Entropion vs Ectropion - types, causes, and surgical correction","n":5},
+      {"t":"Chalazion vs Hordeolum Externum (Stye) - clinical features and management","n":6},
+      {"t":"Ptosis - classification, clinical evaluation, and surgical procedures","n":5},
+      {"t":"Congenital Nasolacrimal Duct Obstruction (CNLDO) - clinical features and stepwise management","n":5},
+      {"t":"Concomitant vs Paralytic Squint - clinical differences and assessment","n":6},
+      {"t":"Amblyopia (Lazy Eye) - types, causes, and occlusion therapy","n":5},
+      {"t":"Thyroid Eye Disease (Thyroid Ophthalmopathy) - clinical signs (Dalrymple, von Graefe) and management","n":5},
+      {"t":"Orbital Cellulitis - etiology, clinical features, cavernous sinus thrombosis risk, and treatment","n":5},
+      {"t":"National Programme for Control of Blindness and Visual Impairment (NPCBVI) and Vision 2020","n":6},
+      {"t":"Causes of Childhood Blindness and Vitamin A Prophylaxis Schedule","n":5},
+      {"t":"Hypermetropia and Astigmatism - types and optical correction","n":4},
+      {"t":"Presbyopia and Aphakia - clinical features and optical correction","n":4},
+      {"t":"Ocular Trauma - Blunt trauma complications (Hyphema, Vossius ring, Berlin's edema)","n":5},
+      {"t":"Symblepharon and Lagophthalmos - causes and management","n":4},
+      {"t":"Gonioscopy and Tonometry (Schiotz vs Applanation)","n":4}
+    ],"mcq":[
+      {"t":"Lens used to correct Myopia","a":"Concave (minus) lens","n":5},
+      {"t":"Lens used to correct Hypermetropia","a":"Convex (plus) lens","n":5},
+      {"t":"Foster-Fuchs' spot in macula is seen in","a":"Pathological myopia","n":4},
+      {"t":"Which of the following is seen in aphakia?","a":"Iridodonesis","n":4},
+      {"t":"Surgery of choice for Chronic Dacryocystitis in adults","a":"Dacryocystorhinostomy (DCR)","n":5},
+      {"t":"Epiphora is due to all except","a":"Conjunctival irritation","n":5},
+      {"t":"Most common cause of unilateral and bilateral proptosis in adults","a":"Thyroid eye disease (Graves' ophthalmopathy)","n":5},
+      {"t":"Most common primary orbital tumor in children is","a":"Rhabdomyosarcoma","n":6},
+      {"t":"Blow-out fracture of orbit commonly involves","a":"Floor of orbit","n":5},
+      {"t":"Chronic granulomatous inflammation of Meibomian gland is called","a":"Chalazion","n":5},
+      {"t":"Acute suppurative inflammation of Zeis gland is called","a":"Hordeolum externum (Stye)","n":5},
+      {"t":"Lateral tarsal strip procedure is done for","a":"Involutional ectropion","n":5},
+      {"t":"Most common cause of Congenital Nasolacrimal Duct Obstruction (CNLDO)","a":"Imperforate valve of Hasner","n":5},
+      {"t":"First-line management of CNLDO in an infant under 6 months","a":"Crigler's lacrimal sac massage","n":4},
+      {"t":"Most effective treatment for Amblyopia in children","a":"Occlusion therapy (Patching of sound eye)","n":5},
+      {"t":"Most common cause of blindness in India according to NPCBVI","a":"Cataract","n":5},
+      {"t":"Dose of oral Vitamin A given at 9 months along with Measles/MR vaccine","a":"1,00,000 IU","n":5},
+      {"t":"Vossius ring on anterior lens capsule is caused by","a":"Blunt ocular trauma","n":4},
+      {"t":"Magnification in direct ophthalmoscope","a":"15X","n":4}
+    ]}
+  ]}
+];
+
+const LS={
+  get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+  set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let status=LS.get('mbbs_status',{}), custom=LS.get('mbbs_custom',[]);
+const S={view:'dash',si:0,yi:0,tab:'essay',q:'',scope:'all',filter:'all',sort:'default'};
+let DB=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const STATUS_NAMES=['Not started','Revised once','Mastered'];
+
+function build(){
+  DB=BASE.map((s,a)=>({
+    name:s.name,
+    systems:s.systems.map((y,b)=>({
+      name:y.name,
+      essay:y.essay.map((q,i)=>({...q,id:`${a}.${b}.e.${i}`})),
+      short:y.short.map((q,i)=>({...q,id:`${a}.${b}.s.${i}`})),
+      mcq:(y.mcq||[]).map((q,i)=>({...q,id:`${a}.${b}.m.${i}`}))
+    }))
+  }));
+  custom.forEach((c,i)=>{
+    let s=DB.find(x=>x.name===c.subj);
+    if(!s){s={name:c.subj,systems:[]};DB.push(s)}
+    let y=s.systems.find(x=>x.name===c.sys);
+    if(!y){y={name:c.sys,essay:[],short:[],mcq:[]};s.systems.push(y)}
+    const item={t:c.t,n:c.n,id:'c'+i,custom:true};
+    if(c.a)item.a=c.a;
+    (y[c.type]||y.essay).push(item);
+  });
+}
+
+const all=y=>[...y.essay,...y.short,...(y.mcq||[])];
+const st=q=>status[q.id]||0;
+function prog(qs){
+  const d=qs.filter(q=>st(q)>0).length;
+  return{d,t:qs.length,p:qs.length?Math.round(d/qs.length*100):0,m:qs.filter(q=>st(q)===2).length};
+}
+const sysQs=y=>all(y), subQs=s=>s.systems.flatMap(all);
+function cls(n){return n>=5?['f-hi','Must know']:n>=3?['f-md','Important']:['f-lo','Standard']}
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2400)}
+
+function closeDrawer(){
+  $('side').classList.remove('open');
+  $('backdrop').classList.remove('on');
+  const m=document.querySelector('.menu');
+  if(m)m.setAttribute('aria-expanded','false');
+}
+function openDrawer(){
+  $('side').classList.add('open');
+  $('backdrop').classList.add('on');
+  const m=document.querySelector('.menu');
+  if(m)m.setAttribute('aria-expanded','true');
+  const first=$('side').querySelector('button');
+  if(first)first.focus();
+}
+
+function renderSide(){
+  $('side').innerHTML=`
+    <div class="side-head">
+      <div class="brand">Final MBBS Question Bank<small>High-yield checklist, ranked by frequency</small></div>
+      <button class="close-drawer" data-act="closeMenu" aria-label="Close subjects menu">✕</button>
+    </div>
+    <button class="nav-btn ${S.view==='dash'?'on':''}" ${S.view==='dash'?'aria-current="page"':''} data-go="dash">Progress dashboard</button>`+
+    DB.map((s,a)=>{
+      const p=prog(subQs(s));
+      const open=S.si===a&&S.view!=='dash';
+      return `<div class="subj">
+        <button class="nav-btn" aria-expanded="${open}" data-sub="${a}">
+          <div class="row"><b>${esc(s.name)}</b><span class="pct">${p.p}%</span></div>
+          <div class="bar" aria-hidden="true"><i style="width:${p.p}%"></i></div>
+        </button>`+
+        (open?`<div class="systems">${s.systems.map((y,b)=>{
+          const q=prog(sysQs(y));
+          const active=S.yi===b&&S.view==='sys';
+          return `<button class="nav-btn ${active?'on':''}" ${active?'aria-current="page"':''} data-sys="${a}.${b}">
+            <span>${esc(y.name)}</span><span>${q.d}/${q.t}</span>
+          </button>`;
+        }).join('')}</div>`:'')+
+      `</div>`;
+    }).join('');
+}
+
+function qRow(q,crumb,idx){
+  const [c,l]=cls(q.n);
+  const s=st(q);
+  const lbl=STATUS_NAMES[s];
+  const nextLbl=STATUS_NAMES[(s+1)%3];
+  const isMcq=q.a!==undefined;
+  const prefix=isMcq&&idx!==undefined?`${idx+1}. `:'';
+  return `<article class="q ${s?'done':''} ${s===2?'m':''}">
+    <button class="chk" data-s="${s}" data-q="${q.id}" aria-label="${lbl}. Activate to mark as ${nextLbl}" title="${lbl}">
+      <span class="chk-dot" aria-hidden="true">${['','1','✓'][s]}</span>
+      <span class="chk-lbl">${['Mark done','Revised','Mastered'][s]}</span>
+    </button>
+    <div class="qb">
+      <p class="qt">${prefix}${esc(q.t)}${isMcq?` - <span class="mcq-ans">Ans. ${esc(q.a.replace(/\/+$/,''))}</span>`:''}</p>
+      ${crumb?`<div class="crumb">${esc(crumb)}</div>`:''}
+    </div>
+    <span class="fq ${c}" title="Asked ${q.n} times (${l})">(${q.n})<small>${l}</small></span>
+  </article>`;
+}
+
+function apply(qs){
+  let r=qs;
+  const f=S.filter;
+  if(f==='pending')r=r.filter(q=>st(q)===0);
+  else if(f==='done')r=r.filter(q=>st(q)>0);
+  else if(f==='high')r=r.filter(q=>q.n>=4);
+  if(S.sort==='freq')r=[...r].sort((a,b)=>b.n-a.n);
+  return r;
+}
+
+function tools(){
+  return `<div class="tools">
+    <div class="seg" role="group" aria-label="Filter questions">${[
+      ['all','All'],
+      ['pending','Pending'],
+      ['done','Completed'],
+      ['high','High yield (4+)']
+    ].map(([k,l])=>`<button data-f="${k}" aria-pressed="${S.filter===k}" class="${S.filter===k?'on':''}">${l}</button>`).join('')}</div>
+    <div class="seg" role="group" aria-label="Sort questions">${[
+      ['default','Default order'],
+      ['freq','Most asked first']
+    ].map(([k,l])=>`<button data-sort="${k}" aria-pressed="${S.sort===k}" class="${S.sort===k?'on':''}">${l}</button>`).join('')}</div>
+  </div>
+  <div class="legend" aria-label="Frequency legend">
+    <span class="fq f-hi">(5+)<small>Must know</small></span>
+    <span class="fq f-md">(3–4)<small>Important</small></span>
+    <span class="fq f-lo">(1–2)<small>Standard</small></span>
+    <span class="crumb">Tap circle to cycle: Not started → Revised → Mastered</span>
+  </div>`;
+}
+
+function renderMain(){
+  const m=$('main');
+  const drawerOpen=$('side').classList.contains('open');
+  const bar=`<header class="topbar">
+    <button class="btn menu" data-act="menu" aria-controls="side" aria-expanded="${drawerOpen}">☰ Subjects</button>
+    <div class="search" role="search">
+      <div class="search-wrap">
+        <input type="text" id="q" placeholder="Search topic or MCQ, e.g. Stroke, ORS, Keratoconus" value="${esc(S.q)}" aria-label="Search questions">
+        ${S.q?`<button type="button" class="clear-q" data-act="clearQ" aria-label="Clear search">✕</button>`:''}
+      </div>
+      <select id="scope" aria-label="Search scope">
+        <option value="all" ${S.scope==='all'?'selected':''}>All subjects</option>
+        <option value="subject" ${S.scope==='subject'?'selected':''}>This subject</option>
+      </select>
+    </div>
+    <button class="btn pri" data-act="add">+ Add</button>
+    <button class="btn" data-act="backup">Backup</button>
+    <button class="btn" data-act="theme" aria-label="Toggle dark or light theme">Theme</button>
+  </header>`;
+
+  let body='';
+  if(S.q.trim()){
+    const k=S.q.trim().toLowerCase();
+    let hits=[];
+    DB.forEach((s,a)=>{
+      if(S.scope==='subject'&&S.view!=='dash'&&a!==S.si)return;
+      s.systems.forEach(y=>['essay','short','mcq'].forEach(t=>(y[t]||[]).forEach(q=>{
+        const ans=(q.a||'').toLowerCase();
+        if(q.t.toLowerCase().includes(k)||ans.includes(k)||y.name.toLowerCase().includes(k)){
+          const tag=t==='essay'?'Essay':t==='short'?'Short note':'MCQ';
+          hits.push([q,`${s.name} › ${y.name} › ${tag}`]);
+        }
+      })));
+    });
+    if(S.filter!=='all'||S.sort!=='default'){
+      const ord=apply(hits.map(h=>h[0])).map(q=>q.id);
+      const ok=new Set(ord);
+      hits=hits.filter(h=>ok.has(h[0].id)).sort((a,b)=>ord.indexOf(a[0].id)-ord.indexOf(b[0].id));
+    }
+    body=`<h1>Search results</h1><p class="sub" role="status">${hits.length} question${hits.length===1?'':'s'} matching “${esc(S.q)}”</p>${tools()}`+
+      (hits.length?hits.map((h,i)=>qRow(h[0],h[1],i)).join(''):`<div class="empty">Nothing found. Try a shorter keyword, or add this topic with “+ Add”.</div>`);
+  } else if(S.view==='dash'){
+    const A=DB.flatMap(subQs),p=prog(A);
+    const ess=prog(DB.flatMap(s=>s.systems.flatMap(y=>y.essay)));
+    const sh=prog(DB.flatMap(s=>s.systems.flatMap(y=>y.short)));
+    const mc=prog(DB.flatMap(s=>s.systems.flatMap(y=>y.mcq||[])));
+    const hy=prog(A.filter(q=>q.n>=5));
+    body=`<h1>Your preparation</h1><p class="sub">${p.d} of ${p.t} questions completed (${p.m} mastered).</p>
+    <div class="cards">
+      <div class="card"><div class="n">${p.p}%</div><h3>Overall progress</h3><div class="bar" aria-hidden="true"><i style="width:${p.p}%"></i></div></div>
+      <div class="card"><div class="n">${ess.d}/${ess.t}</div><h3>Essays</h3><div class="bar" aria-hidden="true"><i style="width:${ess.p}%"></i></div></div>
+      <div class="card"><div class="n">${sh.d}/${sh.t}</div><h3>Short notes</h3><div class="bar" aria-hidden="true"><i style="width:${sh.p}%"></i></div></div>
+      <div class="card"><div class="n">${mc.d}/${mc.t}</div><h3>MCQs</h3><div class="bar" aria-hidden="true"><i style="width:${mc.p}%"></i></div></div>
+      <div class="card"><div class="n">${hy.d}/${hy.t}</div><h3>Must-know (5+ times)</h3><div class="bar" aria-hidden="true"><i style="width:${hy.p}%"></i></div></div>
+    </div>`+
+    DB.map((s,a)=>{
+      const q=prog(subQs(s));
+      return `<section class="card" style="margin-bottom:14px" aria-label="${esc(s.name)} progress">
+        <button class="nav-btn" data-sub="${a}" style="padding:0 0 8px;min-height:44px">
+          <div class="row" style="display:flex;justify-content:space-between;align-items:center">
+            <h2 style="margin:0;font-size:18px">${esc(s.name)}</h2><span class="pct">${q.p}%</span>
+          </div>
+        </button>`+
+        s.systems.map((y,b)=>{
+          const z=prog(sysQs(y));
+          return `<div class="sysrow">
+            <button class="nav-btn" data-sys="${a}.${b}" style="padding:6px 0">${esc(y.name)}</button>
+            <div class="bar" aria-hidden="true"><i style="width:${z.p}%"></i></div>
+            <span class="crumb">${z.d}/${z.t}</span>
+          </div>`;
+        }).join('')+
+      `</section>`;
+    }).join('');
+  } else {
+    const s=DB[S.si],y=s.systems[S.yi];
+    const e=prog(y.essay),sh=prog(y.short),mc=prog(y.mcq||[]);
+    const list=apply(y[S.tab]||[]);
+    body=`<h1>${esc(y.name)}</h1><p class="sub">${esc(s.name)} · ${prog(sysQs(y)).p}% complete</p>
+    <div class="tabs" role="tablist" aria-label="Question type">
+      <button role="tab" aria-selected="${S.tab==='essay'}" class="tab ${S.tab==='essay'?'on':''}" data-tab="essay">A. Essay<em>${e.d}/${e.t}</em></button>
+      <button role="tab" aria-selected="${S.tab==='short'}" class="tab ${S.tab==='short'?'on':''}" data-tab="short">B. Short notes<em>${sh.d}/${sh.t}</em></button>
+      <button role="tab" aria-selected="${S.tab==='mcq'}" class="tab ${S.tab==='mcq'?'on':''}" data-tab="mcq">C. MCQ<em>${mc.d}/${mc.t}</em></button>
+    </div>${tools()}`+
+    (list.length?list.map((q,i)=>qRow(q,'',i)).join(''):`<div class="empty">${S.tab==='mcq'&&!(y.mcq||[]).length?'No MCQs added for this system yet. Use “+ Add” to paste MCQs in 1. Question - Ans. Answer format.':'No questions match this filter.'}</div>`);
+  }
+
+  const keep=document.activeElement&&document.activeElement.id==='q';
+  const pos=keep?$('q').selectionStart:0;
+  m.innerHTML=`<div class="content-wrap">${bar}${body}</div><footer>@kamx.xy</footer>`;
+  if(keep){$('q').focus();$('q').setSelectionRange(pos,pos)}
+}
+
+function render(){renderSide();renderMain()}
+
+function parseBulk(txt,defS,defY){
+  let subj=defS,sys=defY,typ='essay',out=[];
+  txt.split(/\r?\n/).forEach(l=>{
+    const s=l.trim();if(!s)return;
+    if(/^SUBJECT:/i.test(s)){subj=s.slice(8).trim();return}
+    if(/^SYSTEM:/i.test(s)){sys=s.slice(7).trim();return}
+    if(/^A\.\s*Essay/i.test(s)){typ='essay';return}
+    if(/^B\.\s*Short/i.test(s)){typ='short';return}
+    if(/^C\.\s*(?:Most\s+Repeated\s+)?MCQ/i.test(s)){typ='mcq';return}
+    const m=s.match(/^(?:\d+[.)]\s*)?(.*?)\s*\((\d+)\)\s*$/);
+    let body=m?m[1]:s.replace(/^\d+[.)]\s*/,'');
+    const n=m?+m[2]:1;
+    const am=body.match(/^(.*?)\s*-\s*Ans\.\s*(.*?)\/?\s*$/i);
+    if(am&&subj&&sys){
+      out.push({subj,sys,type:'mcq',t:am[1].trim(),a:am[2].trim(),n});
+    }else if(body&&subj&&sys){
+      out.push({subj,sys,type:typ,t:body,n});
+    }
+  });
+  return out;
+}
+
+function openAdd(){
+  const d=$('dlg');const cs=DB[S.si]||DB[0];const cy=cs.systems[S.yi]||cs.systems[0];
+  d.innerHTML=`<h2 style="margin-top:0">Add questions</h2>
+  <div class="seg" style="margin-bottom:14px">
+    <button class="on" data-m="one">One question</button>
+    <button data-m="bulk">Paste in bulk</button>
+  </div>
+  <div id="one">
+    <div class="two">
+      <div class="fld"><label for="aS">Subject</label><input type="text" id="aS" list="dS" value="${esc(cs.name)}"><datalist id="dS">${DB.map(s=>`<option value="${esc(s.name)}">`).join('')}</datalist></div>
+      <div class="fld"><label for="aY">System</label><input type="text" id="aY" list="dY" value="${esc(cy.name)}"><datalist id="dY">${DB.flatMap(s=>s.systems).map(y=>`<option value="${esc(y.name)}">`).join('')}</datalist></div>
+    </div>
+    <div class="two">
+      <div class="fld"><label for="aT">Section</label><select id="aT"><option value="essay">A. Essay</option><option value="short">B. Short notes</option><option value="mcq" ${S.tab==='mcq'?'selected':''}>C. MCQ</option></select></div>
+      <div class="fld"><label for="aN">Times asked</label><input type="number" id="aN" min="1" max="20" value="3"></div>
+    </div>
+    <div class="fld"><label for="aQ">Question</label><textarea id="aQ" style="min-height:80px;font-family:inherit;font-size:15px"></textarea></div>
+    <div class="fld"><label for="aA">Answer (for MCQs)</label><input type="text" id="aA" placeholder="e.g. 245 mmol/L"></div>
+  </div>
+  <div id="bulk" hidden>
+    <p class="sub" style="margin-bottom:10px">Paste questions or MCQs in <code>1. Question - Ans. Answer (4)</code> format.</p>
+    <div class="two">
+      <div class="fld"><label for="bS">Default subject</label><input type="text" id="bS" value="${esc(cs.name)}"></div>
+      <div class="fld"><label for="bY">Default system</label><input type="text" id="bY" value="${esc(cy.name)}"></div>
+    </div>
+    <textarea id="bT" placeholder="SUBJECT: Pediatrics&#10;SYSTEM: Systemic Pediatrics & Infectious Diseases&#10;C. MCQ&#10;1. What is the osmolarity of WHO ORS? - Ans. 245 mmol/L (6)"></textarea>
+  </div>
+  <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+    <button class="btn" data-act="close">Cancel</button>
+    <button class="btn pri" data-act="save">Add to bank</button>
+  </div>`;
+  d.dataset.mode='one';d.showModal();
+}
+
+function saveAdd(){
+  const d=$('dlg');let items=[];
+  if(d.dataset.mode==='one'){
+    const t=$('aQ').value.trim(),s=$('aS').value.trim(),y=$('aY').value.trim(),a=$('aA').value.trim(),typ=$('aT').value;
+    if(!t||!s||!y){toast('Fill in subject, system, and question');return}
+    if(typ==='mcq'&&!a){toast('Enter the MCQ answer');return}
+    const obj={subj:s,sys:y,type:typ,t,n:Math.max(1,+$('aN').value||1)};
+    if(a)obj.a=a;
+    items=[obj];
+  } else {
+    items=parseBulk($('bT').value,$('bS').value.trim(),$('bY').value.trim());
+    if(!items.length){toast('No questions found. Check the format');return}
+  }
+  custom=custom.concat(items);LS.set('mbbs_custom',custom);build();render();d.close();
+  toast(`${items.length} question${items.length>1?'s':''} added`);
+}
+
+function backup(){
+  const d=$('dlg');
+  d.innerHTML=`<h2 style="margin-top:0">Backup and restore</h2>
+  <p class="sub">Your progress and added questions are saved locally in this browser. Export a JSON file to keep a copy or move to another device.</p>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn pri" data-act="export">Export JSON</button>
+    <button class="btn" data-act="import">Import JSON</button>
+    <button class="btn danger" data-act="askReset">Reset progress</button>
+    <button class="btn" data-act="close">Close</button>
+  </div>
+  <div id="resetConfirm" class="confirm-box" hidden>
+    <span>Clear all completion marks? Added questions will stay.</span>
+    <div style="display:flex;gap:8px">
+      <button class="btn" data-act="cancelReset">Keep marks</button>
+      <button class="btn danger" data-act="doReset">Yes, clear all</button>
+    </div>
+  </div>`;
+  d.dataset.mode='backup';d.showModal();
+}
+
+function exportJ(){
+  const b=new Blob([JSON.stringify({v:1,status,custom})],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mbbs-backup.json';
+  document.body.appendChild(a);a.click();a.remove();toast('Backup exported');
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-q],[data-go],[data-sub],[data-sys],[data-tab],[data-f],[data-sort],[data-act],[data-m]');
+  if(!t)return;
+  const D=t.dataset;
+  if(D.q){
+    const next=(st({id:D.q})+1)%3;
+    status[D.q]=next;LS.set('mbbs_status',status);
+    const y=window.scrollY;render();window.scrollTo(0,y);
+    toast(`Marked as ${STATUS_NAMES[next]}`);
+    return;
+  }
+  if(D.m){
+    const one=D.m==='one';$('one').hidden=!one;$('bulk').hidden=one;$('dlg').dataset.mode=D.m;
+    t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t));
+    return;
+  }
+  if(D.go){S.view='dash';S.q=''}
+  if(D.sub!==undefined){S.si=+D.sub;S.yi=0;S.view='sys';S.q=''}
+  if(D.sys){const [a,b]=D.sys.split('.');S.si=+a;S.yi=+b;S.view='sys';S.q=''}
+  if(D.tab)S.tab=D.tab;
+  if(D.f)S.filter=D.f;
+  if(D.sort)S.sort=D.sort;
+  if(D.act){
+    const a=D.act;
+    if(a==='menu'){openDrawer();return}
+    if(a==='closeMenu'){closeDrawer();return}
+    if(a==='clearQ'){S.q='';renderMain();$('q').focus();return}
+    if(a==='add'){openAdd();return}
+    if(a==='backup'){backup();return}
+    if(a==='close'){$('dlg').close();return}
+    if(a==='save'){saveAdd();return}
+    if(a==='export'){exportJ();return}
+    if(a==='import'){$('file').click();return}
+    if(a==='askReset'){$('resetConfirm').hidden=false;return}
+    if(a==='cancelReset'){$('resetConfirm').hidden=true;return}
+    if(a==='doReset'){status={};LS.set('mbbs_status',status);render();$('dlg').close();toast('All completion marks cleared');return}
+    if(a==='theme'){
+      const r=document.documentElement;
+      const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;
+      r.dataset.theme=dark?'light':'dark';
+      toast(`Switched to ${r.dataset.theme} theme`);
+      return;
+    }
+  }
+  closeDrawer();render();
+  if(D.sub!==undefined||D.sys||D.go)window.scrollTo(0,0);
+});
+
+$('backdrop').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&$('side').classList.contains('open'))closeDrawer();
+});
+document.addEventListener('input',e=>{if(e.target.id==='q'){S.q=e.target.value;renderMain()}});
+document.addEventListener('change',e=>{if(e.target.id==='scope'){S.scope=e.target.value;renderMain()}});
+$('file').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const j=JSON.parse(r.result);
+      if(typeof j.status!=='object'||!Array.isArray(j.custom))throw 0;
+      status=j.status;custom=j.custom;LS.set('mbbs_status',status);LS.set('mbbs_custom',custom);
+      build();render();$('dlg').close();toast('Backup restored');
+    }catch(x){toast('That file is not a valid backup')}
+  };
+  r.readAsText(f);e.target.value='';
+});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+
+build();render();
+</script>
+</body>
+</html>
