@@ -2999,7 +2999,7 @@ function renderMain(){
 
   const keep=document.activeElement&&document.activeElement.id==='q';
   const pos=keep?$('q').selectionStart:0;
-  m.innerHTML=<div class="content-wrap">${bar}${body}</div><footer style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap"><span>@kamx.xy</span><a href="https://hits.sh/drkamalaganth.github.io/FinalYear/" target="_blank" rel="noopener"><img alt="Hits" src="https://hits.sh/drkamalaganth.github.io/FinalYear.svg" style="vertical-align:middle"/></a></footer>;
+  m.innerHTML=`<div class="content-wrap">${bar}${body}</div><footer style="display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap"><span>@kamx.xy</span><a href="https://hits.sh/drkamalaganth.github.io/FinalYear/" target="_blank" rel="noopener"><img alt="Hits" src="https://hits.sh/drkamalaganth.github.io/FinalYear.svg" style="vertical-align:middle"/></a></footer>`;
   if(keep){$('q').focus();$('q').setSelectionRange(pos,pos)}
 }
 
