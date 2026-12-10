@@ -2809,7 +2809,7 @@ function build(){
   });
 }
 
-const all=y=>[...y.essay,...y.short,...(y.mcq||[])];
+const all=y=>[...y.essay,...y.short];
 const st=q=>status[q.id]||0;
 function prog(qs){
   const d=qs.filter(q=>st(q)>0).length;
@@ -2862,16 +2862,16 @@ function renderSide(){
 
 function qRow(q,crumb,idx){
   const [c,l]=cls(q.n);
-  const s=st(q);
+  const isMcq=q.a!==undefined;
+  const s=isMcq?0:st(q);
   const lbl=STATUS_NAMES[s];
   const nextLbl=STATUS_NAMES[(s+1)%3];
-  const isMcq=q.a!==undefined;
   const prefix=isMcq&&idx!==undefined?`${idx+1}. `:'';
-  return `<article class="q ${s?'done':''} ${s===2?'m':''}">
-    <button class="chk" data-s="${s}" data-q="${q.id}" aria-label="${lbl}. Activate to mark as ${nextLbl}" title="${lbl}">
+  return `<article class="q ${s?'done':''} ${s===2?'m':''}" ${isMcq?'style="grid-template-columns:1fr auto"':''}>
+    ${isMcq?'':`<button class="chk" data-s="${s}" data-q="${q.id}" aria-label="${lbl}. Activate to mark as ${nextLbl}" title="${lbl}">
       <span class="chk-dot" aria-hidden="true">${['','1','✓'][s]}</span>
       <span class="chk-lbl">${['Mark done','Revised','Mastered'][s]}</span>
-    </button>
+    </button>`}
     <div class="qb">
       <p class="qt">${prefix}${esc(q.t)}${isMcq?` - <span class="mcq-ans">Ans. ${esc(q.a.replace(/\/+$/,''))}</span>`:''}</p>
       ${crumb?`<div class="crumb">${esc(crumb)}</div>`:''}
@@ -2992,7 +2992,7 @@ function renderMain(){
     <div class="tabs" role="tablist" aria-label="Question type">
       <button role="tab" aria-selected="${S.tab==='essay'}" class="tab ${S.tab==='essay'?'on':''}" data-tab="essay">A. Essay<em>${e.d}/${e.t}</em></button>
       <button role="tab" aria-selected="${S.tab==='short'}" class="tab ${S.tab==='short'?'on':''}" data-tab="short">B. Short notes<em>${sh.d}/${sh.t}</em></button>
-      <button role="tab" aria-selected="${S.tab==='mcq'}" class="tab ${S.tab==='mcq'?'on':''}" data-tab="mcq">C. MCQ<em>${mc.d}/${mc.t}</em></button>
+      <button role="tab" aria-selected="${S.tab==='mcq'}" class="tab ${S.tab==='mcq'?'on':''}" data-tab="mcq">C. MCQ<em>${mc.t}</em></button>
     </div>${tools()}`+
     (list.length?list.map((q,i)=>qRow(q,'',i)).join(''):`<div class="empty">${S.tab==='mcq'&&!(y.mcq||[]).length?'No MCQs added for this system yet. Use “+ Add” to paste MCQs in 1. Question - Ans. Answer format.':'No questions match this filter.'}</div>`);
   }
